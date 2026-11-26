@@ -4,7 +4,8 @@
   "url": "https://vrclearn.github.io/Gesture-Manager-Pro/index.json",
   "author": {
     "url": "https://github.com/VRCLearn",
-    "name": "VRCLearn"
+    "name": "VRCLearn",
+    "email": "vpm@vrclearn.com"
   },
   "description": "Standalone avatar testing with multilingual UI, audio-driven lip sync and keyboard movement. Audio analysis requires Windows x86_64 Unity Editor.",
   "bannerUrl": "vrclearn-banner.png",
