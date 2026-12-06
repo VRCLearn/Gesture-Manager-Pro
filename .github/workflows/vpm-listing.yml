@@ -101,6 +101,24 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python -B .github/scripts/build_listing.py --output dist/vpm-index/index.json
+      - name: Apply localized listing descriptions to the VPM index
+        env:
+          PYTHONPATH: listing-template/tools
+        run: |
+          python -B - dist/vpm-index/index.json .github/vpm/source.json 4 <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+
+          from localize_vpm_index import listing_metadata, read_object
+
+          index_path, source_path = map(Path, sys.argv[1:3])
+          index = read_object(index_path)
+          listing_metadata(index, read_object(source_path), str(source_path))
+          payload = json.dumps(index, ensure_ascii=False, indent=int(sys.argv[3])) + "\n"
+          index_path.write_text(payload, encoding="utf-8", newline="\n")
+          PY
+
       - name: Build the Material 3 package listing
         env:
           GITHUB_TOKEN: ${{ github.token }}
