@@ -11,8 +11,6 @@ on:
       - .github/workflows/vpm-listing.yml
       - .github/scripts/build_listing.py
       - .github/scripts/check_listing.py
-      - .github/scripts/patch_vpm_template.py
-      - .github/scripts/prepare_vpm_source.py
   release:
     types: [published, edited, deleted]
 
@@ -90,42 +88,32 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - name: Check out the official VRChat website template
+      - name: Check out the VRCLearn VPM listing template
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: vrchat-community/template-package
-          ref: 591e23fe5175b8279cc3998f65e81add604aabc9
-          path: official-template
+          repository: VRCLearn/Template-VPM-Listing
+          ref: e4169470ef440f1d484654acea5b89038282bbf5
+          path: listing-template
           persist-credentials: false
-      - name: Check out the official VRChat listing renderer
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
-          repository: vrchat-community/package-list-action
-          ref: cb31c3b5d17d1070d7741c61de2ca1b219224039
-          path: ci
-          persist-credentials: false
-      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+          python-version: '3.11'
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          dotnet-version: '8.0.x'
-      - name: Render the official VPM website
+          node-version: '24'
+      - name: Build and verify the VPM index
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -B .github/scripts/build_listing.py --output dist/vpm-index/index.json
+      - name: Build the Material 3 package listing
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          python .github/scripts/prepare_vpm_source.py .github/vpm/source.json official-template/source.json
-          python .github/scripts/patch_vpm_template.py official-template/Website
-          cp .github/vpm/vrclearn-banner.png official-template/Website/vrclearn-banner.png
-          cat .github/vpm/banner.css >> official-template/Website/styles.css
-          dotnet run --project ci/PackageBuilder/PackageBuilder.csproj --framework net8.0 -- BuildRepoListing \
-            --root ci --package-listing-source-folder "$GITHUB_WORKSPACE/official-template" \
-            --list-publish-directory "$GITHUB_WORKSPACE/official-template/Website" \
-            --current-package-name com.vrclearn.gesture-manager-pro \
-            --current-listing-url "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/.github/vpm/empty-index.json"
-          node --input-type=module --check < official-template/Website/app.js
-      - name: Build and verify the release listing
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: python .github/scripts/build_listing.py --site-path official-template/Website --output dist/vpm-site
+          npm --prefix listing-template ci --ignore-scripts
+          python -B listing-template/tools/build_vpm_site.py --index dist/vpm-index/index.json --config .github/vpm/source.json --output dist/vpm-site --github-releases
+          node listing-template/tools/build-material.mjs dist/vpm-site
+          node --input-type=module --check < dist/vpm-site/app.js
       - name: Configure GitHub Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Upload the Pages artifact

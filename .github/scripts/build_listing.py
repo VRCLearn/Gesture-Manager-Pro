@@ -8,7 +8,6 @@ import json
 import os
 from pathlib import Path
 import re
-import shutil
 import urllib.parse
 import urllib.request
 import zipfile
@@ -72,7 +71,7 @@ def validate_source(source: dict) -> None:
         if not PACKAGE_ID.fullmatch(package_name) or not isinstance(repository, str) or not REPOSITORY.fullmatch(repository):
             raise ValueError("source.packages must map valid package identifiers to GitHub owner/repository values")
     if source.get("githubRepos") != list(dict.fromkeys(source["packages"].values())):
-        raise ValueError("source.githubRepos must list the required package repositories for the official renderer")
+        raise ValueError("source.githubRepos must list the required package repositories")
     https_url(source["url"])
     if not isinstance(source["author"], dict) or not source["author"].get("name"):
         raise ValueError("source.author must contain a name")
@@ -159,30 +158,26 @@ def make_listing(source: dict, token: str | None = None) -> dict:
     }
 
 
-def build(source_path: Path, site_path: Path, output: Path, token: str | None = None) -> dict:
-    site_path, output = site_path.resolve(), output.resolve()
-    if site_path == output or site_path in output.parents or output in site_path.parents:
-        raise ValueError("Site and output directories must not overlap")
-    if not (site_path / "index.html").is_file() or not (site_path / "app.js").is_file():
-        raise ValueError("--site-path must contain the officially rendered Website/index.html and app.js")
+def build(source_path: Path, output: Path, token: str | None = None) -> dict:
+    output = output.resolve()
+    if source_path.resolve() == output:
+        raise ValueError("Source and index output must be different files")
     source = json.loads(source_path.read_text(encoding="utf-8-sig"))
     listing = make_listing(source, token)
-    shutil.copytree(site_path, output, dirs_exist_ok=True)
-    index = output / "index.json"
-    index.write_text(json.dumps(listing, ensure_ascii=False, indent=4) + "\n", encoding="utf-8")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(listing, ensure_ascii=False, indent=4) + "\n", encoding="utf-8", newline="\n")
     return {"package_count": len(listing["packages"]),
             "version_count": sum(len(package["versions"]) for package in listing["packages"].values()),
-            "index_path": str(index)}
+            "index_path": str(output)}
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=ROOT / ".github/vpm/source.json")
-    parser.add_argument("--site-path", type=Path, required=True, help="Website already rendered by the pinned official PackageBuilder")
-    parser.add_argument("--output", type=Path, default=ROOT / "dist/vpm-site")
+    parser.add_argument("--output", type=Path, default=ROOT / "dist/vpm-index/index.json", help="Path for the verified VPM index")
     options = parser.parse_args()
     try:
-        outputs = build(options.source, options.site_path, options.output, os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN"))
+        outputs = build(options.source, options.output, os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN"))
     except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile) as error:
         parser.exit(1, "VPM listing failed: {}\n".format(error))
     github_output = os.environ.get("GITHUB_OUTPUT")

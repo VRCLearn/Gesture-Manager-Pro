@@ -142,38 +142,28 @@ class ListingTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Duplicate"):
                 listing.make_listing(SOURCE)
 
-    def test_copy_official_site_and_write_index(self):
+    def test_write_verified_index(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            site, output = root / "official", root / "output"
-            site.mkdir()
-            (site / "index.html").write_text("Add to VCC/ALCOMD", encoding="utf-8")
-            (site / "app.js").write_text("// rendered official script", encoding="utf-8")
-            (site / "banner.png").write_bytes(b"banner")
+            output = root / "output" / "index.json"
             source_path = root / "source.json"
             source_path.write_text(json.dumps(SOURCE), encoding="utf-8")
             with patch.object(listing, "release_assets", side_effect=self.mock_required_assets), patch.object(
                     listing, "fetch_bytes", side_effect=self.mock_package_download):
-                result = listing.build(source_path, site, output)
+                result = listing.build(source_path, output)
             self.assertEqual(result["package_count"], 2)
             self.assertEqual(result["version_count"], 2)
-            self.assertEqual((output / "banner.png").read_bytes(), b"banner")
-            self.assertEqual((output / "index.html").read_text(), "Add to VCC/ALCOMD")
-            self.assertIn("0.1.0", json.loads((output / "index.json").read_text())["packages"][PACKAGE]["versions"])
-            self.assertIn("10.3.0", json.loads((output / "index.json").read_text())["packages"][MCP_PACKAGE]["versions"])
-            with self.assertRaisesRegex(ValueError, "overlap"):
-                listing.build(ROOT / ".github/vpm/source.json", site, site / "output")
+            self.assertIn("0.1.0", json.loads(output.read_text(encoding="utf-8"))["packages"][PACKAGE]["versions"])
+            self.assertIn("10.3.0", json.loads(output.read_text(encoding="utf-8"))["packages"][MCP_PACKAGE]["versions"])
+            with self.assertRaisesRegex(ValueError, "different files"):
+                listing.build(ROOT / ".github/vpm/source.json", ROOT / ".github/vpm/source.json")
 
-    def test_no_releases_cannot_publish_an_empty_site(self):
+    def test_no_releases_cannot_write_an_empty_index(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            site = root / "site"
-            site.mkdir()
-            for name in ("index.html", "app.js"):
-                (site / name).write_text("fixture", encoding="utf-8")
             with patch.object(listing, "release_assets", return_value=[]):
                 with self.assertRaisesRegex(ValueError, "No stable"):
-                    listing.build(ROOT / ".github/vpm/source.json", site, root / "output")
+                    listing.build(ROOT / ".github/vpm/source.json", root / "output" / "index.json")
             self.assertFalse((root / "output").exists())
 
     def test_missing_dependency_package_prevents_partial_publication(self):
@@ -182,7 +172,7 @@ class ListingTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, MCP_PACKAGE):
                 listing.make_listing(SOURCE)
 
-    def test_required_package_mapping_matches_official_renderer_repositories(self):
+    def test_required_package_mapping_matches_source_repositories(self):
         self.assertEqual(SOURCE["packages"], {PACKAGE: REPO, MCP_PACKAGE: "example/dependency"})
         self.assertEqual(SOURCE["githubRepos"], [REPO, MCP_REPO])
         invalid = dict(SOURCE, githubRepos=[REPO])
