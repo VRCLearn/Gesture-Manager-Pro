@@ -88,7 +88,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: VRCLearn/Template-VPM-Listing
-          ref: e4169470ef440f1d484654acea5b89038282bbf5
+          ref: c17029db35650736a11ca07ad917fd641843481b
           path: listing-template
           persist-credentials: false
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0

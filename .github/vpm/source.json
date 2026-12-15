@@ -7,13 +7,19 @@
     "name": "VRCLearn",
     "email": "vpm@vrclearn.com"
   },
-  "description": "Standalone avatar testing with multilingual UI, audio-driven lip sync and keyboard movement. Audio analysis requires Windows x86_64 Unity Editor.",
+  "description": "Test VRChat avatars in Unity with expression menus, lip sync, SDK statistics, desktop simulation, SteamVR and OSC tracking.",
   "localizations": {
     "zh-CN": {
-      "description": "独立的虚拟形象测试工具，支持多语言界面、音频驱动的口型同步和键盘移动。音频分析需要 Windows x86_64 版 Unity 编辑器。"
+      "description": "在 Unity 中测试 VRChat 虚拟形象，支持表情菜单、口型同步、SDK 统计、桌面模拟、SteamVR 和 OSC 追踪。"
     },
     "ja-JP": {
-      "description": "多言語 UI、音声によるリップシンク、キーボード移動を備えたスタンドアロンのアバターテストツールです。音声解析には Windows x86_64 版の Unity エディターが必要です。"
+      "description": "Unity で VRChat アバターをテストできます。表情メニュー、リップシンク、SDK 統計、デスクトップシミュレーション、SteamVR と OSC によるトラッキングに対応します。"
+    },
+    "zh-TW": {
+      "description": "在 Unity 中測試 VRChat 虛擬形象，支援表情選單、嘴型同步、SDK 統計、桌面模擬、SteamVR 和 OSC 追蹤。"
+    },
+    "ko-KR": {
+      "description": "Unity에서 VRChat 아바타를 테스트하세요. 표정 메뉴, 립싱크, SDK 통계, 데스크톱 시뮬레이션, SteamVR 및 OSC 트래킹을 지원합니다."
     }
   },
   "bannerUrl": "vrclearn-banner.png",
