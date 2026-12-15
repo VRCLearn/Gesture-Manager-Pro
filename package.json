@@ -1,9 +1,38 @@
 {
   "name": "com.vrclearn.gesture-manager-pro",
   "displayName": "Gesture Manager Pro",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "unity": "2022.3",
   "description": "A standalone avatar testing toolkit with multilingual interfaces, SDK statistics, lip sync, desktop game simulation and optional SteamVR/OSC full-body avatar control, derived from Gesture Manager.",
+  "localizations": {
+    "zh-CN": {
+      "displayName": "Gesture Manager Pro",
+      "description": "独立的 VRChat 虚拟形象测试工具，源自 Gesture Manager。支持多语言界面、SDK 统计、口型同步、桌面模拟和可选的 SteamVR 或 OSC 全身追踪。"
+    },
+    "zh-TW": {
+      "displayName": "Gesture Manager Pro",
+      "description": "源自 Gesture Manager 的獨立 VRChat 虛擬形象測試工具。支援多語言介面、SDK 統計、嘴型同步、桌面模擬及可選的 SteamVR 或 OSC 全身追蹤。"
+    },
+    "ja-JP": {
+      "displayName": "Gesture Manager Pro",
+      "description": "Gesture Manager をベースにした独立型の VRChat アバターテストツールです。多言語 UI、SDK 統計、リップシンク、デスクトップでの動作確認、SteamVR や OSC によるフルトラッキングに対応します。"
+    },
+    "ko-KR": {
+      "displayName": "Gesture Manager Pro",
+      "description": "Gesture Manager 기반의 독립형 VRChat 아바타 테스트 도구입니다. 다국어 UI, SDK 통계, 립싱크, 데스크톱 시뮬레이션과 선택적 SteamVR 및 OSC 전신 추적을 지원합니다."
+    }
+  },
+  "documentationUrl": "https://github.com/VRCLearn/Gesture-Manager-Pro#readme",
+  "licensesUrl": "https://github.com/VRCLearn/Gesture-Manager-Pro/blob/main/LICENSING.md",
+  "keywords": [
+    "unity",
+    "vrchat",
+    "vrchat-avatars",
+    "gesture-manager",
+    "steamvr",
+    "osc",
+    "vpm"
+  ],
   "type": "tool",
   "dependencies": {
     "com.unity.ugui": "1.0.0"
@@ -21,7 +50,7 @@
   "vpmDependencies": {
     "com.vrchat.avatars": ">=3.10.4 <3.11.0"
   },
-  "url": "https://github.com/VRCLearn/Gesture-Manager-Pro/releases/download/1.5.0/com.vrclearn.gesture-manager-pro-1.5.0.zip",
+  "url": "https://github.com/VRCLearn/Gesture-Manager-Pro/releases/download/1.5.1/com.vrclearn.gesture-manager-pro-1.5.1.zip",
   "changelogUrl": "https://github.com/VRCLearn/Gesture-Manager-Pro/blob/main/CHANGELOG.md",
   "legacyFolders": {
     "Assets/VRCLearn/GestureManagerPro": "2adf77dcbd7b51e09ec05535b7920724"

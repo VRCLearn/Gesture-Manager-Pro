@@ -10,6 +10,12 @@ This file covers Pro releases, starting at 0.1.0. Pro embeds Gesture Manager
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-15
+
+### Changed
+
+- Localize the package description in Simplified and Traditional Chinese, Japanese and Korean. Add keywords, documentation and license links, and update the package contact to vpm@vrclearn.com.
+
 ## [1.5.0] - 2026-10-26
 
 ### Added
