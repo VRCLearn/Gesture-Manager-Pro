@@ -42,7 +42,7 @@ class PackageFixture(unittest.TestCase):
             "ThirdParty/GestureManager/LICENSE.txt": (ROOT / "ThirdParty/GestureManager/LICENSE.txt").read_bytes(),
             "README.md": b"# Gesture Manager Pro\n",
             "VR-SIMULATION.md": b"# VR simulation\n\nOptional SteamVR adapter setup and client comparison status.\n",
-            "CHANGELOG.md": b"# Changelog\n\n## 0.1.0\n\n- Initial standalone release.\n\n## 0.0.1\n\n- Earlier development.\n",
+            "CHANGELOG.md": b"# Changelog\n\n## [0.1.0] - 2026-10-14\n\n- Initial standalone release.\n\n## 0.0.1\n\n- Earlier development.\n",
             "GestureManagerPro.prefab": b"%YAML 1.1\n",
             "Scripts/Runtime/GestureManager.cs": b"public class Fixture { }\n",
             "Resources/Preview.txt": b"Keep source bytes and GUID identity.\n",

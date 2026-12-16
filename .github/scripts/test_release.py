@@ -33,7 +33,7 @@ class ReleaseTests(PackageFixture):
         notes = (self.root / "release/release-notes.md").read_text()
         self.assertIn("Initial standalone release.", notes)
         self.assertNotIn("Earlier development.", notes)
-        self.assertIn("https://vrclearn.github.io/Gesture-Manager-Pro/", notes)
+        self.assertEqual(notes, "- Initial standalone release.\n")
 
         checksum_lines = (self.root / "release/SHA256SUMS.txt").read_text(encoding="utf-8").splitlines()
         paths = [Path(result[key]) for key in ("archive", "unitypackage")]
@@ -77,13 +77,9 @@ class ReleaseTests(PackageFixture):
         prepare_release.prepare(self.root / "release", "0.1.0", builder.REPOSITORY, "ab" * 20)
         notes = (self.root / "release/release-notes.md").read_text(encoding="utf-8")
         self.assertEqual(notes,
-            "Gesture Manager Pro 0.1.0\n\n"
             "> Compatibility: use the supported SDK version.\n\n"
             "### Added\n\n- Initial standalone release.\n\n"
-            "### Fixed\n\n- Correct avatar selection.\n\n"
-            "Install from the [VRCLearn VPM repository](https://vrclearn.github.io/Gesture-Manager-Pro/). "
-            "The standalone package includes its simulator; the original Gesture Manager is not a dependency.\n\n"
-            "[Installation and validation details](https://github.com/VRCLearn/Gesture-Manager-Pro#install-and-use).\n")
+            "### Fixed\n\n- Correct avatar selection.\n")
         oldest = prepare_release.release_notes("0.0.1")
         self.assertIn("Earlier development.", oldest)
         for selected in (notes, oldest):
