@@ -80,7 +80,7 @@ jobs:
       actions: read
       pages: write
       id-token: write
-    uses: VRCLearn/Template-VPM-Listing/.github/workflows/publish-listing.yml@61d88ebf777fa8138fb68366746132e24e0990fc
+    uses: VRCLearn/Template-VPM-Listing/.github/workflows/publish-listing.yml@542ae88fffbd92b0673bad8b39e420798cda730a
     with:
       source: .github/vpm/source.json
       index-script: .github/scripts/build_listing.py
