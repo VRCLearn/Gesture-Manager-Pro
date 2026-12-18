@@ -14,6 +14,9 @@ on:
 
 permissions: {}
 
+concurrency:
+    group: vpm-pages-${{ github.event_name == 'release' && 'refresh' || 'site' }}
+
 jobs:
     refresh:
         if: github.event_name == 'release'
@@ -29,12 +32,52 @@ jobs:
                   DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
               run: gh workflow run build-listing.yml --ref "$DEFAULT_BRANCH"
 
-    site:
-        if: github.event_name != 'release' && (github.event_name != 'schedule' || vars.VPM_SCHEDULED_REFRESH == 'true')
-        concurrency: vpm-pages
+    build:
+        if: github.event_name != 'release' && (github.event_name != 'schedule' || vars.VPM_SCHEDULED_REFRESH != 'false')
         permissions:
             contents: read
+        uses: VRCLearn/VPM-Builder-Action/.github/workflows/build-listing.yml@main
+
+    deploy:
+        needs: build
+        if: needs.build.outputs.ready == 'true' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        permissions:
             actions: read
             pages: write
             id-token: write
-        uses: VRCLearn/VPM-Builder-Action/.github/workflows/build-listing.yml@68409d168837d1bf568a64d6b929ccae41a9f36d
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+        steps:
+            - name: Wait for the uploaded Pages artifact
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  ARTIFACT_NAME: ${{ needs.build.outputs.artifact_name }}
+                  ARTIFACT_ID: ${{ needs.build.outputs.artifact_id }}
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  : "${ARTIFACT_NAME:?Missing Pages artifact name}" "${ARTIFACT_ID:?Missing Pages artifact ID}"
+                  [[ "$ARTIFACT_ID" =~ ^[0-9]+$ ]]
+                  [[ "$ARTIFACT_NAME" =~ ^github-pages-${GITHUB_RUN_ID}-[0-9]+$ ]]
+                  endpoint="repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$ARTIFACT_NAME"
+                  for delay in 0 2 4 8 16 30; do
+                      sleep "$delay"
+                      ids=$(gh api "$endpoint" --jq '.artifacts[] | select(.expired == false) | .id')
+                      if [[ "$ids" == "$ARTIFACT_ID" ]]; then
+                          exit 0
+                      fi
+                      if [[ -n "$ids" ]]; then
+                          echo "::error::Unexpected or duplicate artifact for $ARTIFACT_NAME"
+                          exit 1
+                      fi
+                  done
+                  echo "::error::Pages artifact $ARTIFACT_NAME ($ARTIFACT_ID) is not available"
+                  exit 1
+            - name: Deploy GitHub Pages
+              id: deployment
+              uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+              with:
+                  artifact_name: ${{ needs.build.outputs.artifact_name }}

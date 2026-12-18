@@ -32,7 +32,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: VRCLearn/VPM-Builder-Action
-          ref: 68409d168837d1bf568a64d6b929ccae41a9f36d
+          ref: main
           path: .builder
           persist-credentials: false
       - name: Verify both archives and package metadata
