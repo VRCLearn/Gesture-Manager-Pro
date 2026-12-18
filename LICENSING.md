@@ -56,7 +56,7 @@ their modifications.
 
 - **Gesture Manager 3.9.9**, baseline commit `9eea5c1`, by BlackStartx:
   the original MIT copyright and permission notice is preserved verbatim in
-  [ThirdParty/GestureManager/LICENSE.txt](ThirdParty/GestureManager/LICENSE.txt).
+  [ThirdParty/GestureManager/LICENSE.txt](https://github.com/VRCLearn/Gesture-Manager-Pro/blob/main/Packages/com.vrclearn.gesture-manager-pro/ThirdParty/GestureManager/LICENSE.txt).
   The inherited material remains available under its original MIT terms;
   this does not offer Gesture Manager Pro's combined work or new changes
   under MIT.
