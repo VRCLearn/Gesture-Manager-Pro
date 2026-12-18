@@ -9,7 +9,7 @@ const option = (name, fallback) => {
     const index = args.indexOf(name);
     return index === -1 ? fallback : args[index + 1];
 };
-const root = path.resolve(option('--package-root', path.join(__dirname, '../..')));
+const root = path.resolve(option('--package-root', path.join(__dirname, '../../Packages/com.vrclearn.gesture-manager-pro')));
 const explicitOriginal = option('--original-root', null);
 const parent = path.dirname(root);
 const parentManifest = path.join(parent, 'package.json');
@@ -93,9 +93,10 @@ check(manifest.name === 'com.vrclearn.gesture-manager-pro', 'Manifest has the st
 check(!Object.keys(manifest.vpmDependencies || {}).some(name => /blackstartx|gesture-manager-extensions/i.test(name)), 'Package still depends on the original Gesture Manager or extension.');
 check(Object.hasOwn(manifest.vpmDependencies || {}, 'com.vrchat.avatars'), 'VRChat Avatars SDK dependency declared.');
 check(manifest.license === 'SEE LICENSE IN LICENSING.md', 'Manifest points to the AGPL grant and limited linking permission.');
-const projectLicense = path.join(root, 'LICENSE.md');
+const licenseRoot = args.includes('--package-root') ? root : path.resolve(__dirname, '../..');
+const projectLicense = path.join(licenseRoot, 'LICENSE.md');
 check(fs.existsSync(projectLicense) && crypto.createHash('sha256').update(read(projectLicense).replaceAll('\r\n', '\n')).digest('hex') === '0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0', 'Complete GNU AGPL version 3 license text included.');
-const licensingNotice = path.join(root, 'LICENSING.md');
+const licensingNotice = path.join(licenseRoot, 'LICENSING.md');
 check(fs.existsSync(licensingNotice) && /AGPL-3\.0-only/.test(read(licensingNotice)) && /Additional permission under GNU AGPL version 3 section 7/.test(read(licensingNotice)), 'Version-3-only grant and limited SDK linking permission included.');
 const upstreamLicense = path.join(root, 'ThirdParty/GestureManager/LICENSE.txt');
 check(fs.existsSync(upstreamLicense) && /BlackStartx/.test(read(upstreamLicense)) && /Permission is hereby granted, free of charge/.test(read(upstreamLicense)), 'Upstream MIT copyright and permission notice included.');

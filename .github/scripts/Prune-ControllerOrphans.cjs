@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const args = process.argv.slice(2);
 const rootOption = args.indexOf('--package-root');
-const root = path.resolve(rootOption === -1 ? path.join(__dirname, '../..') : args[rootOption + 1]);
+const root = path.resolve(rootOption === -1 ? path.join(__dirname, '../../Packages/com.vrclearn.gesture-manager-pro') : args[rootOption + 1]);
 const apply = args.includes('--apply');
 const names = ['GmgActionLayer', 'GmgAdditiveLayer', 'GmgBaseLayer', 'GmgFxLayer', 'GmgGestureLayer', 'GmgSittingLayer', 'GmgUtilityIKPose', 'GmgUtilityTPose'];
 const directory = path.join(root, 'Resources/GestureManagerPro/Vrc3/Controllers');

@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const args = process.argv.slice(2);
 const option = (name, fallback) => args.includes(name) ? args[args.indexOf(name) + 1] : fallback;
-const root = path.resolve(option('--package-root', path.join(__dirname, '../..')));
+const root = path.resolve(option('--package-root', path.join(__dirname, '../../Packages/com.vrclearn.gesture-manager-pro')));
 const sdkOption = option('--sdk-root', null);
 if (!sdkOption) {
     console.error('Usage: node .github/scripts/Inspect-ControllerReferences.cjs --sdk-root <com.vrchat.avatars-directory> [--package-root <package-directory>] [--output <report.json>]');

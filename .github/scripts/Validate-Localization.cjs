@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 
-const root = path.resolve(__dirname, '../..');
+const root = path.resolve(__dirname, '../../Packages/com.vrclearn.gesture-manager-pro');
 const directory = path.join(root, 'Scripts/Editor/Localization');
 let checks = 0;
 function check(value, message) {
