@@ -1,0 +1,40 @@
+name: Build VPM listing
+
+on:
+    workflow_dispatch:
+    push:
+        paths:
+            - source.json
+            - website/**
+            - .github/workflows/build-listing.yml
+    schedule:
+        - cron: '37 3 * * *'
+    release:
+        types: [published, edited, unpublished, deleted]
+
+permissions: {}
+
+jobs:
+    refresh:
+        if: github.event_name == 'release'
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        permissions:
+            actions: write
+        steps:
+            - name: Use the default branch for release events
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  GH_REPO: ${{ github.repository }}
+                  DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+              run: gh workflow run build-listing.yml --ref "$DEFAULT_BRANCH"
+
+    site:
+        if: github.event_name != 'release' && (github.event_name != 'schedule' || vars.VPM_SCHEDULED_REFRESH == 'true')
+        concurrency: vpm-pages
+        permissions:
+            contents: read
+            actions: read
+            pages: write
+            id-token: write
+        uses: VRCLearn/VPM-Builder-Action/.github/workflows/build-listing.yml@68409d168837d1bf568a64d6b929ccae41a9f36d
