@@ -75,13 +75,11 @@ Simulation and audio test sessions restore the values they change when stopped. 
 
 To update, refresh the repository in VCC/ALCOMD and use **Update** for Gesture Manager Pro. Published versions remain available in the same repository. See the validation record for tested configurations and remaining manual checks, including hardware, real avatar scenes and visual layout.
 
-For development, copy the package contents into `Packages/com.vrclearn.gesture-manager-pro`, excluding development tooling. Unity ignores checkout folders ending in `~` unless explicitly resolved as a package. [Releases](https://github.com/VRCLearn/Gesture-Manager-Pro/releases) also provide VPM ZIP, UnityPackage and manifest files. Use one distribution format per project; the UnityPackage requires the Avatars SDK separately.
 
 ## Development and validation
 
 The package embeds GM-derived code under `Scripts` and assets under `Resources/GestureManagerPro`. Localization, audio analysis, model statistics, and controlled input have separate assemblies. Editor code uses the included SDK interfaces directly; no localization Harmony patches are installed.
 
-Development automation follows the existing VRCLearn package layout: `.github/scripts` contains publishing scripts, Python distribution tests, and Unity validation runners. `.github/scripts/build_package.py` creates validated, deterministic VPM ZIP and UnityPackage archives, preserving the native library and license notices. `.github/scripts/Build-Package.ps1` invokes the same builder and requires Python 3.10 or later on `PATH`. See the [validation tools](https://github.com/VRCLearn/Gesture-Manager-Pro/blob/main/.github/docs/VALIDATION-TOOLS.md), [validation record](https://github.com/VRCLearn/Gesture-Manager-Pro/blob/main/.github/docs/VALIDATION.md), and [publishing conventions](https://github.com/VRCLearn/Gesture-Manager-Pro/blob/main/.github/docs/PUBLISHING.md). Development files, temporary validation projects, build output, and Unity-ignored names are excluded from archives along with their metadata. VPM ZIPs retain explicit directory entries so empty asset folders and their `.meta` files survive extraction together. The published `package.json` identifies the source repository and exact commit through `repository.url`, `repository.revision`, and `sourceRevision`.
 
 The project does not claim to reproduce all VRChat client behavior. Game Simulation is a local testing controller; SDK proxy replacement, AngularY scaling, networking and client audio processing remain unsupported or unverified. VR input, calibration, body IK and local head clipping have an independent implementation with specific remaining differences documented in [VR-SIMULATION.md](VR-SIMULATION.md). Review localized glyph rendering and long-label layout on the target operating system and display scale, and test physical keyboard/mouse focus transitions, microphones, VR hardware and real avatars before treating this development build as stable.
 
@@ -99,4 +97,7 @@ The native analyzer is the unchanged Windows library from the official Oculus Li
 
 ## Packaging
 
-The canonical VPM index is [index.json](https://vrclearn.github.io/Gesture-Manager-Pro/index.json), hosted on GitHub Pages using the VRCLearn VPM listing template and this repository's existing banner. Numeric stable tags matching `package.json` publish immutable Release assets after distribution tests on Windows, macOS and Linux. Publishing dispatches the default-branch listing workflow; a scheduled metadata check discovers missed updates without rebuilding an unchanged site. Do not use the original Gesture Manager listing as this package's update source.
+
+## Package development
+
+Restore the VRChat Avatars SDK with VCC before opening this repository in Unity 2022.3.22f1. The embedded package is in `Packages/com.vrclearn.gesture-manager-pro`. For UPM use `https://github.com/VRCLearn/Gesture-Manager-Pro.git?path=/Packages/com.vrclearn.gesture-manager-pro` in a project with the SDK installed. See the [publishing guide](https://github.com/VRCLearn/Gesture-Manager-Pro/blob/main/.github/docs/PUBLISHING.md).

@@ -39,7 +39,7 @@ def prepare(source: Path, target: Path, openvr: Path | None = None, adapter: boo
         if origin.is_file() and not (settings / name).exists():
             shutil.copy2(origin, settings / name)
     dependencies = {
-        "com.vrclearn.gesture-manager-pro": "file:" + ROOT.as_posix(),
+        "com.vrclearn.gesture-manager-pro": "file:" + (ROOT / "Packages/com.vrclearn.gesture-manager-pro").as_posix(),
         "com.unity.ugui": "1.0.0",
         "com.unity.test-framework": "1.1.33",
         "com.unity.modules.animation": "1.0.0",

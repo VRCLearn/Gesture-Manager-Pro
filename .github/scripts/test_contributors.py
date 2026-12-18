@@ -9,9 +9,7 @@ import unittest
 from unittest.mock import patch
 import urllib.error
 
-from test_distribution import PackageFixture, builder
 import generate_contributors as contributors
-import prepare_release
 
 
 def api_contributor(login="example", **overrides):
@@ -144,45 +142,3 @@ class ContributorTests(unittest.TestCase):
         self.assertEqual(result, 1)
         self.assertIn("previous snapshot was not replaced", error.getvalue())
         self.assertNotIn(token, error.getvalue())
-
-
-class ContributorDistributionTests(PackageFixture):
-    def test_offline_builds_preserve_the_snapshot_and_guid_in_both_archives(self):
-        source = self.package / builder.CONTRIBUTORS_ASSET
-        metadata = source.with_name(source.name + ".meta").read_bytes()
-        with patch.object(contributors, "fetch_json", side_effect=AssertionError("Ordinary builds must not use the network")):
-            result = self.build()
-        manifest = json.loads(Path(result["manifest"]).read_bytes())
-        zipped = builder.validate_zip(Path(result["archive"]), manifest)
-        imported = builder.validate_unitypackage(Path(result["unitypackage"]), manifest)
-        record = imported[builder.UNITY_ROOT + "/" + builder.CONTRIBUTORS_ASSET]
-        self.assertEqual(zipped[builder.CONTRIBUTORS_ASSET], source.read_bytes())
-        self.assertEqual(record["asset"], source.read_bytes())
-        self.assertEqual(zipped[builder.CONTRIBUTORS_ASSET + ".meta"], metadata)
-        self.assertEqual(record["asset.meta"], metadata)
-
-    def test_missing_or_invalid_contributor_snapshot_fails_before_creating_output(self):
-        target = self.package / builder.CONTRIBUTORS_ASSET
-        for content in (None, b"not-json", builder.encode_json({"repository": builder.REPOSITORY, "contributors": []})):
-            with self.subTest(content=content):
-                if content is None:
-                    target.unlink()
-                    target.with_name(target.name + ".meta").unlink()
-                else:
-                    target.write_bytes(content)
-                    target.with_name(target.name + ".meta").write_bytes(builder.generated_metadata(builder.CONTRIBUTORS_ASSET))
-                with self.assertRaises(ValueError):
-                    self.build()
-                self.assertFalse((self.root / "output").exists())
-
-    def test_release_preparation_uses_the_prepared_snapshot_without_fetching(self):
-        with patch.object(prepare_release, "PACKAGE", self.package), \
-                patch.object(contributors, "fetch_json", side_effect=AssertionError("Preparation must not fetch a second snapshot")):
-            result = prepare_release.prepare(self.root / "release", "0.1.0", builder.REPOSITORY, "ab" * 20)
-        manifest = json.loads(Path(result["manifest"]).read_bytes())
-        zipped = builder.validate_zip(Path(result["archive"]), manifest)
-        self.assertEqual(zipped[builder.CONTRIBUTORS_ASSET], (self.package / builder.CONTRIBUTORS_ASSET).read_bytes())
-
-
-if __name__ == "__main__":
-    unittest.main()

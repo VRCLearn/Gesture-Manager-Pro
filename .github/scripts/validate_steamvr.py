@@ -90,7 +90,7 @@ def validate(source: Path) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--package-root", type=Path, default=REPOSITORY)
+    parser.add_argument("--package-root", type=Path, default=REPOSITORY / "Packages/com.vrclearn.gesture-manager-pro")
     arguments = parser.parse_args()
     validate(arguments.package_root.resolve())
     print("Bundled SteamVR bindings, optional assembly constraints, metadata and Valve notices validated.")

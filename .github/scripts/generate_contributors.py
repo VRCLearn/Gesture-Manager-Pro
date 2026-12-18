@@ -10,7 +10,21 @@ import tempfile
 import unicodedata
 import urllib.parse
 
-from build_listing import fetch_json
+import urllib.request
+
+
+def fetch_json(url, token):
+    if not url.startswith("https://api.github.com/"):
+        raise ValueError("Expected a GitHub API URL")
+    request = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json"})
+    if token:
+        request.add_unredirected_header("Authorization", "Bearer " + token)
+    with urllib.request.urlopen(request, timeout=30) as response:
+        data = response.read(1024 * 1024 + 1)
+    if len(data) > 1024 * 1024:
+        raise ValueError("Contributor response exceeds 1 MiB")
+    return json.loads(data)
+
 
 ROOT = Path(__file__).resolve().parents[2]
 REPOSITORY = "VRCLearn/Gesture-Manager-Pro"
@@ -112,7 +126,7 @@ def generate(output: Path, repository: str = REPOSITORY, token: str | None = Non
 
 def main(arguments: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT / CONTRIBUTORS_ASSET)
+    parser.add_argument("--output", type=Path, default=ROOT / "Packages/com.vrclearn.gesture-manager-pro" / CONTRIBUTORS_ASSET)
     parser.add_argument("--repository", default=REPOSITORY)
     options = parser.parse_args(arguments)
     try:
