@@ -82,6 +82,7 @@ namespace VRCLearn.GestureManagerPro.Editor.Modules.Vrc3
             {
                 var page = _path[index];
                 if (page.Control?.parameter?.name != parameter.Name || Same(page.Control.value, value)) continue;
+                CancelPress();
                 while (_path.Count > index)
                 {
                     var removed = _path[_path.Count - 1];

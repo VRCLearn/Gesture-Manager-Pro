@@ -176,6 +176,16 @@ public static class UnityProVrMenuOscChecks
             controller.Back();
             check(controller.Current == root && get("Submenu") == 0f && get("NestedButton") == 0f,
                 "Back releases a submenu primary parameter and any held nested button");
+            nested.controls.Add(NewControl(Control.ControlType.Toggle, "NestedToggle"));
+            controller.Begin(2); controller.End();
+            controller.Begin(1);
+            set("Submenu", 0f);
+            var submenu = new VRCLearn.GestureManagerPro.Editor.Modules.Vrc3.Params.Vrc3Param("Submenu", AnimatorControllerParameterType.Float);
+            typeof(ExpressionMenuController).GetMethod("OnParameterChanged", BindingFlags.NonPublic | BindingFlags.Instance)
+                .Invoke(controller, new object[] { submenu, 0f });
+            controller.End();
+            check(controller.Current == root && get("NestedToggle") == 0f,
+                "Releasing a selection after an external page change cannot activate a hidden control");
             controller.Begin(3); controller.End(); controller.SetPuppet(new Vector2(-0.5f, 0.75f));
             check(get("TwoAxis") == 1f && get("X") == -0.5f && get("Y") == 0.75f,
                 "A two-axis puppet writes signed horizontal and vertical parameters");
