@@ -16,6 +16,19 @@ permissions:
   contents: read
 
 jobs:
+  artwork:
+    name: Verify the Unity icon export
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Check the generated icon
+        working-directory: Artwork
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run check
+
   validate:
     name: ${{ matrix.os }} / Python ${{ matrix.python }}
     runs-on: ${{ matrix.os }}

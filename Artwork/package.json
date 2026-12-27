@@ -1,0 +1,12 @@
+{
+    "name": "gesture-manager-pro-artwork",
+    "private": true,
+    "scripts": {
+        "build": "node export.mjs",
+        "check": "node export.mjs --check",
+        "watch": "node export.mjs --watch"
+    },
+    "devDependencies": {
+        "@resvg/resvg-wasm": "2.6.2"
+    }
+}
