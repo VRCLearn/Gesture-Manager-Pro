@@ -34,6 +34,8 @@ The VR camera shows the body and arms. Its calibrated world pose has one owner; 
 
 ## Tracking, OSC and animation behavior
 
+The headset owns the Head role. Tracker Roles displays it as read-only. Other devices can be reassigned to body roles or left unassigned.
+
 - Supported body roles: head, left/right hand, hip, left/right foot, chest, left/right knee and left/right upper arm. Optional points constrain the same solver; no fixed three-pose input format is used.
 - Calibration separates the head-bone target from the eye-camera target, stores per-device bone offsets and maps the provider's tracking space into the avatar's world space. Locomotion moves this mapping once, without reapplying room-scale motion. Avatar scale changes refresh the collision capsule and request calibration again.
 - SteamVR standing-origin resets, universe changes and committed room setup invalidate the previous tracking space and request recalibration. Headset focus and validity control session availability; native controllers are not required when the hands use assigned OSC trackers. Controller-origin actions are neutralized independently when their device loses tracking.

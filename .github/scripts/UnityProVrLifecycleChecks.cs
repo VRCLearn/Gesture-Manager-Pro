@@ -157,6 +157,12 @@ public static class UnityProVrLifecycleChecks
                 session.Calibration.TryGetWorldPose(TrackingRole.Hip, session.Tracking, out _),
                 "Eleven mapped points calibrate head, hands, hip, feet, chest, knees and upper arms and publish full-body TrackingType");
             var reassigned = new List<TrackedDevice>(source.Tracking.Devices);
+            var headset = Find(source.Tracking, TrackingRole.Head);
+            session.Assign(headset.Id, TrackingRole.Unassigned);
+            session.Assign("osc:1", TrackingRole.Head);
+            session.Tick();
+            check(!session.Calibrating && session.Tracking.TryGet(TrackingRole.Head, out var currentHead) &&
+                currentHead.Id == headset.Id, "Manual assignments cannot remove or replace the HMD");
             var rawHip = Find(source.Tracking, TrackingRole.Hip);
             reassigned.Add(new TrackedDevice("manual:hip", TrackingRole.Unassigned, rawHip.Pose, true, 2d));
             source.Tracking = new TrackingFrame(reassigned, 2d);

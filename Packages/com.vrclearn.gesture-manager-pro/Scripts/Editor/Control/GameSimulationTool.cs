@@ -346,12 +346,17 @@ namespace VRCLearn.GestureManagerPro.Control.Editor
                 if (GmgLayoutHelper.DebugButton(EditorLocalization.Tr("Recenter Tracking"))) _vr.Recenter();
                 if (GmgLayoutHelper.DebugButton(EditorLocalization.Tr("Controller Bindings"))) _vr.OpenBindings();
                 EditorGUILayout.LabelField(EditorLocalization.Tr("Tracker Roles"), EditorStyles.boldLabel);
-                var roles = (TrackingRole[])Enum.GetValues(typeof(TrackingRole));
+                var roles = Array.FindAll((TrackingRole[])Enum.GetValues(typeof(TrackingRole)), role => role != TrackingRole.Head);
                 var labels = new string[roles.Length];
                 for (var index = 0; index < roles.Length; index++) labels[index] = EditorLocalization.Tr(RoleLabel(roles[index]));
                 // Role changes invalidate calibration; device identifiers are never translated.
                 foreach (var device in _vr.Devices)
                 {
+                    if (device.Role == TrackingRole.Head)
+                    {
+                        EditorGUILayout.LabelField(device.Id, EditorLocalization.Tr(RoleLabel(device.Role)));
+                        continue;
+                    }
                     var selected = EditorGUILayout.Popup(device.Id, Array.IndexOf(roles, device.Role), labels);
                     if (selected >= 0 && roles[selected] != device.Role) _vr.Assign(device.Id, roles[selected]);
                 }

@@ -14,6 +14,7 @@ namespace VRCLearn.GestureManagerPro.Control
         {
             if (string.IsNullOrEmpty(deviceId)) throw new ArgumentException("A tracking assignment needs a stable device identifier.", nameof(deviceId));
             if (role < TrackingRole.Unassigned || role > TrackingRole.RightElbow) throw new ArgumentOutOfRangeException(nameof(role));
+            if (role == TrackingRole.Head) throw new ArgumentException("Only the headset can provide head tracking.", nameof(role));
             // A manual assignment owns its role, including when another source advertises it automatically.
             if (role != TrackingRole.Unassigned)
             {
@@ -42,7 +43,7 @@ namespace VRCLearn.GestureManagerPro.Control
                 foreach (var device in frame.Devices)
                 {
                     if (!device.Valid || string.IsNullOrEmpty(device.Id) || !seenDevices.Add(device.Id)) continue;
-                    var role = _assignments.TryGetValue(device.Id, out var assigned) ? assigned : device.Role;
+                    var role = device.Role != TrackingRole.Head && _assignments.TryGetValue(device.Id, out var assigned) ? assigned : device.Role;
                     var pose = TransformPose(frame.Origin, device.Pose);
                     var normalized = new TrackedDevice(device.Id, role, pose, true, device.Timestamp);
                     if (normalized.Valid) candidates.Add(normalized);

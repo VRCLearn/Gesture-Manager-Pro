@@ -162,6 +162,7 @@ namespace VRCLearn.GestureManagerPro.Control.Editor
 
         public void Assign(string deviceId, TrackingRole role)
         {
+            if (role == TrackingRole.Head || _devices.Exists(device => device.Id == deviceId && device.Role == TrackingRole.Head)) return;
             _mixer.Assign(deviceId, role);
             if (Running) RequestCalibration();
         }
@@ -256,7 +257,7 @@ namespace VRCLearn.GestureManagerPro.Control.Editor
             foreach (var sourceFrame in new[] { _source.Tracking, _osc?.Tracking ?? TrackingFrame.Empty })
                 foreach (var device in sourceFrame.Devices)
                 {
-                    var role = _mixer.Assignments.TryGetValue(device.Id, out var assigned) ? assigned : device.Role;
+                    var role = device.Role != TrackingRole.Head && _mixer.Assignments.TryGetValue(device.Id, out var assigned) ? assigned : device.Role;
                     _devices.Add(new TrackedDevice(device.Id, role, TrackingMixer.TransformPose(sourceFrame.Origin, device.Pose), device.Valid, device.Timestamp));
                 }
         }
