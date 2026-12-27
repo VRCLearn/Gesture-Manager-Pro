@@ -100,6 +100,11 @@ public static class UnityProChecks
             CheckBuiltInControllers();
             var packagePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Packages/com.vrclearn.gesture-manager-pro/GestureManagerPro.prefab");
             Check(packagePrefab && packagePrefab.GetComponent<GestureManager>(), "Package prefab points to the Pro simulator component");
+            var icon = AssetDatabase.LoadAssetAtPath<Texture2D>("Packages/com.vrclearn.gesture-manager-pro/Scripts/Editor/GestureManagerProIcon.png");
+            var script = MonoScript.FromMonoBehaviour(packagePrefab.GetComponent<GestureManager>());
+            var importer = (MonoImporter)AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(script));
+            Check(icon && importer.GetIcon() == icon && EditorGUIUtility.GetIconForObject(packagePrefab) == icon,
+                "The component and prefab share the packaged Gesture Manager Pro icon");
 
             EditorLocalization.Language = ProLanguage.English;
             var changes = 0;
