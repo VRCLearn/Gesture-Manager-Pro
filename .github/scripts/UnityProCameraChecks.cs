@@ -515,6 +515,9 @@ public static class UnityProCameraChecks
         {
             var camera = cameraObject.AddComponent<Camera>();
             camera.enabled = false;
+            // A disabled camera otherwise inherits the editor window's aspect ratio.
+            // Keep the projection identical across batch-mode layouts.
+            camera.aspect = 16f / 9f;
             var preview = cameraObject.AddComponent<MotionPreviewCamera>();
             preview.Target = target.transform;
             preview.ViewPosition = Vector3.up * 1.6f;

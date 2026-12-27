@@ -1252,11 +1252,13 @@ public static class UnityProPlayChecks
                     viewMode: SimulationViewMode.ThirdPerson), "A real session starts with descriptor height " + eyeHeight + ": " + session.Error);
                 var preview = session.ViewCamera;
                 var camera = preview.PreviewCamera;
+                // Match the fixed projection in CheckLargeWorldFraming across editor layouts.
+                camera.aspect = 16f / 9f;
                 var expected = BodyAxisViewpoint(avatar.transform, descriptor.ViewPosition);
                 var viewport = camera.WorldToViewportPoint(expected);
                 Check(viewport.z > 0f && Mathf.Abs(viewport.x - 0.5f) < 0.0001f && Mathf.Abs(viewport.y - 0.5f) < 0.0001f &&
                     Vector3.Distance(preview.transform.position, expected + preview.transform.rotation * Vector3.back * preview.Distance) < 0.001f,
-                    "The live session centers exact descriptor world height and body X/Z for eye height " + eyeHeight);
+                    $"The live session centers descriptor height {eyeHeight} and body X/Z at {viewport:F8}");
                 session.Motor.EnableFreeLook();
                 preview.YawOverride = -80f;
                 var bodyRotation = avatar.transform.rotation;
