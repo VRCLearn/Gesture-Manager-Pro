@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/VRCLearn/Gesture-Manager-Pro"><img src="docs/assets/icon.png" width="84" alt="Gesture Manager Pro"></a>
+  <a href="https://github.com/VRCLearn/Gesture-Manager-Pro"><img src="docs/assets/icon.svg" width="84" alt="Gesture Manager Pro"></a>
 </p>
 
 <p align="center">
