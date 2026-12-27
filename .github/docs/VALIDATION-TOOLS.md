@@ -18,6 +18,10 @@ For a read-only report of external controller references, run `node .github/scri
 
 ## Unity integration checks
 
+On Windows, run `.github/scripts/Test-Unity.ps1 -Editor <Unity.exe> -SdkProject <SDK project>` to prepare a fresh fixture and run both suites. The SDK project must have the Avatars SDK restored and the SDK3 scripting define enabled. Use a licensed Unity 2022.3 installation with graphics support and Python 3.11 or later.
+
+The package workflow always validates localization. To enable Unity checks, set the repository variable `GMP_UNITY_RUNNER` to the label of an isolated, ephemeral Windows runner with the above prerequisites and the environment variables `GMP_UNITY_EDITOR` and `GMP_SDK_PROJECT` set to absolute paths. The job runs only for the default branch or protected tags on push or manual dispatch. Pull requests do not run on this runner. Without that variable the Unity job is skipped, so run the script locally before release.
+
 Use a disposable Unity avatar project with the target SDK and this package installed. Copy all `.github/scripts/UnityPro*.cs` files and `UnityProValidation.asmdef` into its `Assets/Editor` folder so the shared fixtures and VR checks are present. Do not copy these scripts into a user's working avatar project for batch testing.
 
 Run Unity with `-batchmode -nographics -projectPath <fixture> -executeMethod UnityProChecks.Run -logFile <log>`. For actual Play Mode session checks and GPU-rendered camera images, use a second invocation with `-executeMethod UnityProPlayChecks.Run` and omit `-nographics`. These runners exit Unity themselves; do not add `-quit` to the Play runner. Rendered validation images are saved beneath the fixture's `Temp/GestureManagerProValidation/SimulationViews` folder.

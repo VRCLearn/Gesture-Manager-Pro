@@ -33,6 +33,9 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Verify package contracts
         run: python -m unittest discover -s .github/scripts -v
+      - name: Verify all translation catalogs
+        if: matrix.python == '3.12'
+        run: node .github/scripts/Validate-Localization.cjs
       - name: Check out the shared package builder
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -45,3 +48,20 @@ jobs:
           python -B .builder/tools/build_package.py --repository "${{ github.repository }}"
           --revision "${{ github.sha }}" --output dist/preview --check-listing
           --unity-root "Assets/VRCLearn/GestureManagerPro" --root-guid "2adf77dcbd7b51e09ec05535b7920724"
+
+  unity:
+    name: Unity editor and Play Mode
+    if: >-
+      vars.GMP_UNITY_RUNNER != '' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+      (github.ref == format('refs/heads/{0}', github.event.repository.default_branch) ||
+       (github.ref_type == 'tag' && github.ref_protected))
+    runs-on: ${{ vars.GMP_UNITY_RUNNER }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Run integration checks in a disposable project
+        shell: pwsh
+        run: .github/scripts/Test-Unity.ps1
