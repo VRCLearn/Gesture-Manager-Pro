@@ -2,12 +2,14 @@
   <a href="https://github.com/VRCLearn/Gesture-Manager-Pro"><img src="../Packages/com.vrclearn.gesture-manager-pro/Scripts/Editor/GestureManagerProIcon.png" width="84" alt="Gesture Manager Pro"></a>
 </p>
 
+<p align="center">
+  <a href="../README.md">English</a>&nbsp;·&nbsp;<a href="README.ja-JP.md">日本語</a>&nbsp;·&nbsp;<a href="README.ko-KR.md">한국어</a>&nbsp;·&nbsp;<strong>简体中文</strong>&nbsp;·&nbsp;<a href="README.zh-TW.md">繁體中文</a>
+</p>
+
 <h1 align="center">Gesture Manager Pro</h1>
 
-[English](../README.md) · [日本語](README.ja-JP.md) · [한국어](README.ko-KR.md) · **简体中文** · [繁體中文](README.zh-TW.md)
-
 <p align="center">
-  <a href="https://github.com/VRCLearn/Gesture-Manager-Pro/releases/latest"><img src="https://img.shields.io/github/v/release/VRCLearn/Gesture-Manager-Pro?label=version&amp;color=0062a0" alt="Version"></a>
+  上传前，在 Unity 中测试 VRChat 模型的手势、表情和动画。
 </p>
 
 <p align="center">
@@ -16,11 +18,13 @@
   <a href="#install-via-git"><img src="assets/buttons/zh-CN/upm.svg" alt="通过 Git 安装"></a>
 </p>
 
-<p align="center">Unity 2022.3 · Avatars SDK 3.10.x（最低 3.10.4）· 仅限编辑器</p>
+<p align="center">
+  <a href="https://github.com/VRCLearn/Gesture-Manager-Pro/releases/latest"><img src="https://img.shields.io/github/v/release/VRCLearn/Gesture-Manager-Pro?label=version&amp;color=0062a0" alt="Version"></a> &nbsp; · &nbsp; Unity 2022.3 &nbsp; · &nbsp; Avatars SDK 3.10.x（最低 3.10.4） &nbsp; · &nbsp; 仅限编辑器
+</p>
 
-在 Unity 中测试 VRChat 模型的手势和表情，检查动画层与参数，并对比模型处理前后的 SDK 性能评级。Gesture Manager Pro 已内置 [Gesture Manager](https://github.com/BlackStartx/VRC-Gesture-Manager) 3.9.9 模拟器。
-
-[使用指南](guide.zh-CN.md) · [VR 设置](../VR-SIMULATION.md) · [更新日志](../CHANGELOG.md)
+<p align="center">
+  <a href="#安装">安装</a> &nbsp; · &nbsp; <a href="guide.zh-CN.md">使用指南</a> &nbsp; · &nbsp; <a href="../VR-SIMULATION.md">VR 设置</a> &nbsp; · &nbsp; <a href="../CHANGELOG.md">更新日志</a>
+</p>
 
 ## 安装
 
@@ -51,6 +55,8 @@ https://github.com/VRCLearn/Gesture-Manager-Pro.git?path=/Packages/com.vrclearn.
 ```
 
 ## 使用方法
+
+在 Unity 中测试 VRChat 模型的手势和表情，检查动画层与参数，并对比模型处理前后的 SDK 性能评级。Gesture Manager Pro 已内置 [Gesture Manager](https://github.com/BlackStartx/VRC-Gesture-Manager) 3.9.9 模拟器。
 
 选择 **Tools → Gesture Manager Pro**，选中模拟器并进入播放模式。打开 **Expressions** 测试模型菜单，或在 **工具 → 游戏模拟** 中控制模型移动。麦克风口型和 SteamVR 需要 Windows 版 Unity 编辑器。
 

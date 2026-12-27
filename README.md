@@ -2,12 +2,14 @@
   <a href="https://github.com/VRCLearn/Gesture-Manager-Pro"><img src="Packages/com.vrclearn.gesture-manager-pro/Scripts/Editor/GestureManagerProIcon.png" width="84" alt="Gesture Manager Pro"></a>
 </p>
 
+<p align="center">
+  <strong>English</strong>&nbsp;·&nbsp;<a href="docs/README.ja-JP.md">日本語</a>&nbsp;·&nbsp;<a href="docs/README.ko-KR.md">한국어</a>&nbsp;·&nbsp;<a href="docs/README.zh-CN.md">简体中文</a>&nbsp;·&nbsp;<a href="docs/README.zh-TW.md">繁體中文</a>
+</p>
+
 <h1 align="center">Gesture Manager Pro</h1>
 
-**English** · [日本語](docs/README.ja-JP.md) · [한국어](docs/README.ko-KR.md) · [简体中文](docs/README.zh-CN.md) · [繁體中文](docs/README.zh-TW.md)
-
 <p align="center">
-  <a href="https://github.com/VRCLearn/Gesture-Manager-Pro/releases/latest"><img src="https://img.shields.io/github/v/release/VRCLearn/Gesture-Manager-Pro?label=version&amp;color=0062a0" alt="Version"></a>
+  Test VRChat avatar gestures, expressions and animations in Unity before uploading.
 </p>
 
 <p align="center">
@@ -16,11 +18,13 @@
   <a href="#install-via-git"><img src="docs/assets/buttons/en-US/upm.svg" alt="Install via Git"></a>
 </p>
 
-<p align="center">Unity 2022.3 · Avatars SDK 3.10.x (minimum 3.10.4) · Editor only</p>
+<p align="center">
+  <a href="https://github.com/VRCLearn/Gesture-Manager-Pro/releases/latest"><img src="https://img.shields.io/github/v/release/VRCLearn/Gesture-Manager-Pro?label=version&amp;color=0062a0" alt="Version"></a> &nbsp; · &nbsp; Unity 2022.3 &nbsp; · &nbsp; Avatars SDK 3.10.x (minimum 3.10.4) &nbsp; · &nbsp; Editor only
+</p>
 
-Test VRChat avatars in Unity before uploading. Try expressions, inspect animation layers and parameters, and compare SDK performance ratings before and after processing. Gesture Manager Pro includes the [Gesture Manager](https://github.com/BlackStartx/VRC-Gesture-Manager) 3.9.9 simulator.
-
-[Getting started](docs/guide.en-US.md) · [VR setup](VR-SIMULATION.md) · [Changelog](CHANGELOG.md)
+<p align="center">
+  <a href="#installation">Installation</a> &nbsp; · &nbsp; <a href="docs/guide.en-US.md">Getting started</a> &nbsp; · &nbsp; <a href="VR-SIMULATION.md">VR setup</a> &nbsp; · &nbsp; <a href="CHANGELOG.md">Changelog</a>
+</p>
 
 ## Installation
 
@@ -49,6 +53,8 @@ https://github.com/VRCLearn/Gesture-Manager-Pro.git?path=/Packages/com.vrclearn.
 ```
 
 ## Usage
+
+Test VRChat avatars in Unity before uploading. Try expressions, inspect animation layers and parameters, and compare SDK performance ratings before and after processing. Gesture Manager Pro includes the [Gesture Manager](https://github.com/BlackStartx/VRC-Gesture-Manager) 3.9.9 simulator.
 
 Choose **Tools → Gesture Manager Pro**, select the emulator and enter Play Mode. Open **Expressions** to test the avatar menu or **Tools → Game Simulation** to move around. Microphone lip sync and SteamVR require the Windows Editor.
 

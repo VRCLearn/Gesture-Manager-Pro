@@ -2,12 +2,14 @@
   <a href="https://github.com/VRCLearn/Gesture-Manager-Pro"><img src="../Packages/com.vrclearn.gesture-manager-pro/Scripts/Editor/GestureManagerProIcon.png" width="84" alt="Gesture Manager Pro"></a>
 </p>
 
+<p align="center">
+  <a href="../README.md">English</a>&nbsp;·&nbsp;<a href="README.ja-JP.md">日本語</a>&nbsp;·&nbsp;<strong>한국어</strong>&nbsp;·&nbsp;<a href="README.zh-CN.md">简体中文</a>&nbsp;·&nbsp;<a href="README.zh-TW.md">繁體中文</a>
+</p>
+
 <h1 align="center">Gesture Manager Pro</h1>
 
-[English](../README.md) · [日本語](README.ja-JP.md) · **한국어** · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
-
 <p align="center">
-  <a href="https://github.com/VRCLearn/Gesture-Manager-Pro/releases/latest"><img src="https://img.shields.io/github/v/release/VRCLearn/Gesture-Manager-Pro?label=version&amp;color=0062a0" alt="Version"></a>
+  업로드 전에 Unity에서 VRChat 아바타의 손동작, 표정, 애니메이션을 확인하세요.
 </p>
 
 <p align="center">
@@ -16,11 +18,13 @@
   <a href="#install-via-git"><img src="assets/buttons/ko-KR/upm.svg" alt="Git으로 설치"></a>
 </p>
 
-<p align="center">Unity 2022.3 · Avatars SDK 3.10.x (최소 3.10.4) · 에디터 전용</p>
+<p align="center">
+  <a href="https://github.com/VRCLearn/Gesture-Manager-Pro/releases/latest"><img src="https://img.shields.io/github/v/release/VRCLearn/Gesture-Manager-Pro?label=version&amp;color=0062a0" alt="Version"></a> &nbsp; · &nbsp; Unity 2022.3 &nbsp; · &nbsp; Avatars SDK 3.10.x (최소 3.10.4) &nbsp; · &nbsp; 에디터 전용
+</p>
 
-VRChat 아바타를 업로드하기 전에 Unity에서 표정과 손동작을 테스트하고 애니메이션 레이어와 파라미터를 확인하세요. 처리 전후의 SDK 성능 등급도 비교할 수 있습니다. [Gesture Manager](https://github.com/BlackStartx/VRC-Gesture-Manager) 3.9.9 시뮬레이터가 포함되어 있습니다.
-
-[시작하기](guide.ko-KR.md) · [VR 설정](../VR-SIMULATION.md) · [변경 기록](../CHANGELOG.md)
+<p align="center">
+  <a href="#설치">설치</a> &nbsp; · &nbsp; <a href="guide.ko-KR.md">시작하기</a> &nbsp; · &nbsp; <a href="../VR-SIMULATION.md">VR 설정</a> &nbsp; · &nbsp; <a href="../CHANGELOG.md">변경 기록</a>
+</p>
 
 ## 설치
 
@@ -51,6 +55,8 @@ https://github.com/VRCLearn/Gesture-Manager-Pro.git?path=/Packages/com.vrclearn.
 ```
 
 ## 사용법
+
+VRChat 아바타를 업로드하기 전에 Unity에서 표정과 손동작을 테스트하고 애니메이션 레이어와 파라미터를 확인하세요. 처리 전후의 SDK 성능 등급도 비교할 수 있습니다. [Gesture Manager](https://github.com/BlackStartx/VRC-Gesture-Manager) 3.9.9 시뮬레이터가 포함되어 있습니다.
 
 **Tools → Gesture Manager Pro** 를 선택하고 시뮬레이터를 선택한 뒤 플레이 모드로 들어가세요. **Expressions** 에서 아바타 메뉴를 테스트하거나 **도구 → 게임 시뮬레이션** 에서 이동을 확인할 수 있습니다. 마이크 립싱크와 SteamVR은 Windows용 Unity 에디터에서 사용할 수 있습니다.
 
