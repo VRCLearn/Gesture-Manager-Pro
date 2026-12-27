@@ -37,5 +37,9 @@
                 "com.vrclearn.gesture-manager-pro"
             ]
         }
-    ]
+    ],
+    "theme": {
+        "color": "#6CB6FF",
+        "variant": "vibrant"
+    }
 }
