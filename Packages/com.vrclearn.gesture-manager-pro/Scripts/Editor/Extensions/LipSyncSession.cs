@@ -35,6 +35,7 @@ namespace VRCLearn.GestureManagerPro.Extensions.Editor
         private Quaternion _originalJawRotation;
         private Transform _jaw;
         private SkinnedMeshRenderer _mesh;
+        private Mesh _capturedMesh;
         private int[] _blendShapeIndices;
         private LipSyncStyle _lipSyncStyle;
         private Quaternion _jawClosed;
@@ -202,11 +203,12 @@ namespace VRCLearn.GestureManagerPro.Extensions.Editor
             }
 
             var jawMode = _lipSyncStyle == LipSyncStyle.JawFlapBone || _lipSyncStyle == LipSyncStyle.JawFlapBlendShape;
+            if (_mesh && _mesh.sharedMesh != _capturedMesh) CaptureBlendShapes();
             _module.GetParam("Viseme")?.Set(_module, jawMode ? Mathf.RoundToInt(voice * 100f) : dominant);
             // Gesture Manager's Viseme callback sets Voice to 0 or 1; apply measured volume afterwards.
             _module.GetParam("Voice")?.Set(_module, voice);
-            if (jawMode && _jaw) _jaw.rotation = Quaternion.Slerp(_jawClosed, _jawOpen, voice);
-            if (_lipSyncStyle != LipSyncStyle.VisemeBlendShape || !_mesh) return;
+            if (jawMode && _jaw) _jaw.localRotation = Quaternion.Slerp(_jawClosed, _jawOpen, voice);
+            if (_lipSyncStyle != LipSyncStyle.VisemeBlendShape || !_mesh || !_capturedMesh || _mesh.sharedMesh != _capturedMesh) return;
             _renderBlendShapes.Clear();
             for (var i = 0; i < _blendShapeIndices.Length; i++)
             {
@@ -227,15 +229,22 @@ namespace VRCLearn.GestureManagerPro.Extensions.Editor
             _jaw = _lipSyncStyle == LipSyncStyle.JawFlapBone && descriptor.lipSyncJawBone ? descriptor.lipSyncJawBone.transform : null;
             if (_jaw)
             {
-                _originalJawRotation = _jaw.rotation;
+                _originalJawRotation = _jaw.localRotation;
                 _jawClosed = descriptor.lipSyncJawClosed;
                 _jawOpen = descriptor.lipSyncJawOpen;
             }
 
+            CaptureBlendShapes();
+        }
+
+        private void CaptureBlendShapes()
+        {
+            var descriptor = _module.AvatarDescriptor;
+            _capturedMesh = _mesh ? _mesh.sharedMesh : null;
             _originalBlendShapes.Clear();
             _blendShapeIndices = new int[PcmSignal.VisemeCount];
             for (var i = 0; i < _blendShapeIndices.Length; i++) _blendShapeIndices[i] = -1;
-            if (!_mesh || !_mesh.sharedMesh) return;
+            if (!_capturedMesh) return;
             if (_lipSyncStyle == LipSyncStyle.VisemeBlendShape && descriptor.VisemeBlendShapes != null)
             {
                 for (var i = 0; i < descriptor.VisemeBlendShapes.Length; i++)
@@ -250,7 +259,7 @@ namespace VRCLearn.GestureManagerPro.Extensions.Editor
         private int CaptureBlendShape(string name)
         {
             if (string.IsNullOrEmpty(name)) return -1;
-            var index = _mesh.sharedMesh.GetBlendShapeIndex(name);
+            var index = _capturedMesh.GetBlendShapeIndex(name);
             if (index >= 0) _originalBlendShapes[index] = _mesh.GetBlendShapeWeight(index);
             return index;
         }
@@ -291,17 +300,20 @@ namespace VRCLearn.GestureManagerPro.Extensions.Editor
                 (!_module.TrackingStates.TryGetValue("Mouth & Jaw", out var mouthTracking) ||
                     mouthTracking != VRC_AnimatorTrackingControl.TrackingType.Animation))
             {
+                // Parameter callbacks can update the current renderer before restoration.
+                if (_mesh && _mesh.sharedMesh != _capturedMesh) CaptureBlendShapes();
                 _module.GetParam("Viseme")?.Set(_module, _originalViseme);
                 _module.GetParam("Voice")?.Set(_module, _originalVoice);
-                if (_mesh && _mesh.sharedMesh)
+                if (_mesh && _capturedMesh && _mesh.sharedMesh == _capturedMesh)
                     foreach (var shape in _originalBlendShapes)
                         if (shape.Key < _mesh.sharedMesh.blendShapeCount) _mesh.SetBlendShapeWeight(shape.Key, shape.Value);
-                if (_jaw) _jaw.rotation = _originalJawRotation;
+                if (_jaw) _jaw.localRotation = _originalJawRotation;
             }
 
             _module = null;
             _manager = null;
             _mesh = null;
+            _capturedMesh = null;
             _jaw = null;
             _originalBlendShapes.Clear();
         }

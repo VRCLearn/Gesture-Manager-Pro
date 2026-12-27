@@ -926,7 +926,7 @@ namespace VRCLearn.GestureManagerPro.Editor.Modules.Vrc3
             {
                 case VRC_AvatarDescriptor.LipSyncStyle.JawFlapBone:
                     if (!AvatarDescriptor.lipSyncJawBone) return;
-                    AvatarDescriptor.lipSyncJawBone.transform.rotation = vise == 0 ? AvatarDescriptor.lipSyncJawClosed : AvatarDescriptor.lipSyncJawOpen;
+                    AvatarDescriptor.lipSyncJawBone.transform.localRotation = vise == 0 ? AvatarDescriptor.lipSyncJawClosed : AvatarDescriptor.lipSyncJawOpen;
                     return;
                 case VRC_AvatarDescriptor.LipSyncStyle.JawFlapBlendShape:
                     if (!skinnedMesh) return;
@@ -1216,6 +1216,7 @@ namespace VRCLearn.GestureManagerPro.Editor.Modules.Vrc3
 
         private static void SetBlendShapeWeight(SkinnedMeshRenderer skinnedMesh, string name, float weight)
         {
+            if (!skinnedMesh.sharedMesh || string.IsNullOrEmpty(name)) return;
             var intIndex = skinnedMesh.sharedMesh.GetBlendShapeIndex(name);
             if (intIndex != -1) skinnedMesh.SetBlendShapeWeight(intIndex, weight);
         }

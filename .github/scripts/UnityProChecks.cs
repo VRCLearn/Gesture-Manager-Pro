@@ -226,6 +226,7 @@ public static class UnityProChecks
             Check(((GestureManagerEditor)inspector).CreateInspectorGUI() != null, "Pro custom inspector creates its visual root");
 
             UnityProMotionChecks.Run(Check);
+            UnityProMouthChecks.Run(Check);
             UnityProTrackingChecks.Run(Check);
             UnityProVrMenuOscChecks.Run(Check);
             if (AppDomain.CurrentDomain.GetAssemblies().Any(assembly => assembly.GetName().Name == "VRCLearn.GestureManagerPro.SteamVR.Editor"))
