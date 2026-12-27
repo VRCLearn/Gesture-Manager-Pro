@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="194" height="48" viewBox="0 0 194 48" lang="zh-TW">
+  <title>下載 .unitypackage</title>
+  <style>
+    rect { fill:#d8e2ff } path { stroke:#394664 } text { fill:#394664 }
+    @media (prefers-color-scheme: dark) { rect { fill:#394664 } path { stroke:#d8e2ff } text { fill:#d8e2ff } }
+  </style>
+  <rect x="2" y="4" width="190" height="40" rx="20"/>
+  <path transform="translate(18 15) scale(.75)" d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="44" y="29" font-family="Roboto,Segoe UI,Arial,sans-serif" font-size="14" font-weight="500" letter-spacing=".1">下載 .unitypackage</text>
+</svg>

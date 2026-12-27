@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="166" height="48" viewBox="0 0 166 48" lang="zh-TW">
+  <title>透過 VPM 安裝</title>
+  <style>
+    rect { fill:#0062a0 } path { stroke:#ffffff } text { fill:#ffffff }
+    @media (prefers-color-scheme: dark) { rect { fill:#9bcaff } path { stroke:#003256 } text { fill:#003256 } }
+  </style>
+  <rect x="2" y="4" width="162" height="40" rx="20"/>
+  <path transform="translate(18 15) scale(.75)" d="M5 12h14M12 5v14" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="44" y="29" font-family="Roboto,Segoe UI,Arial,sans-serif" font-size="14" font-weight="500" letter-spacing=".1">透過 VPM 安裝</text>
+</svg>
