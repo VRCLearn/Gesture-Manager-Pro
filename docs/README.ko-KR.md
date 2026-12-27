@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/VRCLearn/Gesture-Manager-Pro"><img src="../Packages/com.vrclearn.gesture-manager-pro/Scripts/Editor/GestureManagerProIcon.png" width="84" alt="Gesture Manager Pro"></a>
+  <a href="https://github.com/VRCLearn/Gesture-Manager-Pro"><img src="assets/icon.png" width="84" alt="Gesture Manager Pro"></a>
 </p>
 
 <p align="center">
@@ -19,30 +19,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/VRCLearn/Gesture-Manager-Pro/releases/latest"><img src="https://img.shields.io/github/v/release/VRCLearn/Gesture-Manager-Pro?label=version&amp;color=0062a0" alt="Version"></a> &nbsp; · &nbsp; Unity 2022.3 &nbsp; · &nbsp; Avatars SDK 3.10.x (최소 3.10.4) &nbsp; · &nbsp; 에디터 전용
+  <a href="https://github.com/VRCLearn/Gesture-Manager-Pro/releases/latest"><img src="https://img.shields.io/github/v/release/VRCLearn/Gesture-Manager-Pro?label=version&amp;color=0062a0" alt="Version"></a> &nbsp; · &nbsp; Unity 2022.3 &nbsp; · &nbsp; <a href="guide.ko-KR.md#installation">설치</a> &nbsp; · &nbsp; <a href="guide.ko-KR.md">시작하기</a>
 </p>
 
 <p align="center">
-  <a href="#설치">설치</a> &nbsp; · &nbsp; <a href="guide.ko-KR.md">시작하기</a> &nbsp; · &nbsp; <a href="../VR-SIMULATION.md">VR 설정</a> &nbsp; · &nbsp; <a href="../CHANGELOG.md">변경 기록</a>
+  Avatars SDK 3.10.x (최소 3.10.4) &nbsp; · &nbsp; 에디터 전용 &nbsp; · &nbsp; <a href="../VR-SIMULATION.md">VR 설정</a> &nbsp; · &nbsp; <a href="../CHANGELOG.md">변경 기록</a>
 </p>
-
-## 설치
 
 > [!IMPORTANT]
 > 기존 Gesture Manager에서 전환하려면 먼저 씬에서 기존 시뮬레이터를 제거하세요. VPM은 기존 패키지를 제거하며 컴포넌트와 설정은 자동으로 변환되지 않습니다.
-
-VCC 또는 ALCOMD3에 [VPM 저장소를 추가](https://vrclearn.github.io/Gesture-Manager-Pro/)한 뒤 프로젝트에 **Gesture Manager Pro** 를 설치하세요.
-
-<details>
-<summary>저장소 수동 추가</summary>
-
-```text
-https://vrclearn.github.io/Gesture-Manager-Pro/index.json
-```
-
-</details>
-
-Git 또는 UnityPackage로 설치하려면 먼저 Avatars SDK를 설치하세요. [최신 릴리스](https://github.com/VRCLearn/Gesture-Manager-Pro/releases/latest)에서 `.unitypackage` 를 다운로드하거나 아래 Git URL을 사용하세요.
 
 <a id="install-via-git"></a>
 

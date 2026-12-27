@@ -2,6 +2,8 @@
 
 [Gesture Manager Pro](README.ja-JP.md) · [VR 設定](../VR-SIMULATION.md) · [変更履歴](../CHANGELOG.md)
 
+<a id="installation"></a>
+
 ## インストール
 
 Unity 2022.3 · Avatars SDK 3.10.x（3.10.4 以降）· エディター専用

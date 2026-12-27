@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/VRCLearn/Gesture-Manager-Pro"><img src="../Packages/com.vrclearn.gesture-manager-pro/Scripts/Editor/GestureManagerProIcon.png" width="84" alt="Gesture Manager Pro"></a>
+  <a href="https://github.com/VRCLearn/Gesture-Manager-Pro"><img src="assets/icon.png" width="84" alt="Gesture Manager Pro"></a>
 </p>
 
 <p align="center">
@@ -19,30 +19,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/VRCLearn/Gesture-Manager-Pro/releases/latest"><img src="https://img.shields.io/github/v/release/VRCLearn/Gesture-Manager-Pro?label=version&amp;color=0062a0" alt="Version"></a> &nbsp; · &nbsp; Unity 2022.3 &nbsp; · &nbsp; Avatars SDK 3.10.x（最低 3.10.4） &nbsp; · &nbsp; 仅限编辑器
+  <a href="https://github.com/VRCLearn/Gesture-Manager-Pro/releases/latest"><img src="https://img.shields.io/github/v/release/VRCLearn/Gesture-Manager-Pro?label=version&amp;color=0062a0" alt="Version"></a> &nbsp; · &nbsp; Unity 2022.3 &nbsp; · &nbsp; <a href="guide.zh-CN.md#installation">安装</a> &nbsp; · &nbsp; <a href="guide.zh-CN.md">使用指南</a>
 </p>
 
 <p align="center">
-  <a href="#安装">安装</a> &nbsp; · &nbsp; <a href="guide.zh-CN.md">使用指南</a> &nbsp; · &nbsp; <a href="../VR-SIMULATION.md">VR 设置</a> &nbsp; · &nbsp; <a href="../CHANGELOG.md">更新日志</a>
+  Avatars SDK 3.10.x（最低 3.10.4） &nbsp; · &nbsp; 仅限编辑器 &nbsp; · &nbsp; <a href="../VR-SIMULATION.md">VR 设置</a> &nbsp; · &nbsp; <a href="../CHANGELOG.md">更新日志</a>
 </p>
-
-## 安装
 
 > [!IMPORTANT]
 > 从原版 Gesture Manager 切换前，请先移除场景中的原版模拟器。VPM 会移除原版包，已有组件和设置不会自动转换。
-
-在 VCC 或 ALCOMD3 中[添加 VPM 仓库](https://vrclearn.github.io/Gesture-Manager-Pro/)，然后为模型项目安装 **Gesture Manager Pro**。
-
-<details>
-<summary>手动添加仓库</summary>
-
-```text
-https://vrclearn.github.io/Gesture-Manager-Pro/index.json
-```
-
-</details>
-
-使用 Git 或 UnityPackage 安装前，请先安装 Avatars SDK。可以从[最新发行版](https://github.com/VRCLearn/Gesture-Manager-Pro/releases/latest)下载 `.unitypackage`，也可以使用下方的 Git 地址。
 
 <a id="install-via-git"></a>
 

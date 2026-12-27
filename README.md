@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/VRCLearn/Gesture-Manager-Pro"><img src="Packages/com.vrclearn.gesture-manager-pro/Scripts/Editor/GestureManagerProIcon.png" width="84" alt="Gesture Manager Pro"></a>
+  <a href="https://github.com/VRCLearn/Gesture-Manager-Pro"><img src="docs/assets/icon.png" width="84" alt="Gesture Manager Pro"></a>
 </p>
 
 <p align="center">
@@ -19,30 +19,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/VRCLearn/Gesture-Manager-Pro/releases/latest"><img src="https://img.shields.io/github/v/release/VRCLearn/Gesture-Manager-Pro?label=version&amp;color=0062a0" alt="Version"></a> &nbsp; · &nbsp; Unity 2022.3 &nbsp; · &nbsp; Avatars SDK 3.10.x (minimum 3.10.4) &nbsp; · &nbsp; Editor only
+  <a href="https://github.com/VRCLearn/Gesture-Manager-Pro/releases/latest"><img src="https://img.shields.io/github/v/release/VRCLearn/Gesture-Manager-Pro?label=version&amp;color=0062a0" alt="Version"></a> &nbsp; · &nbsp; Unity 2022.3 &nbsp; · &nbsp; <a href="docs/guide.en-US.md#installation">Installation</a> &nbsp; · &nbsp; <a href="docs/guide.en-US.md">Getting started</a>
 </p>
 
 <p align="center">
-  <a href="#installation">Installation</a> &nbsp; · &nbsp; <a href="docs/guide.en-US.md">Getting started</a> &nbsp; · &nbsp; <a href="VR-SIMULATION.md">VR setup</a> &nbsp; · &nbsp; <a href="CHANGELOG.md">Changelog</a>
+  Avatars SDK 3.10.x (minimum 3.10.4) &nbsp; · &nbsp; Editor only &nbsp; · &nbsp; <a href="VR-SIMULATION.md">VR setup</a> &nbsp; · &nbsp; <a href="CHANGELOG.md">Changelog</a>
 </p>
-
-## Installation
 
 > [!IMPORTANT]
 > Switching from the original Gesture Manager? Remove its emulator from the scene first. VPM removes the original package without converting scene components or settings.
-
-Add the [VPM repository](https://vrclearn.github.io/Gesture-Manager-Pro/) to VCC or ALCOMD3 and install **Gesture Manager Pro** in your avatar project.
-
-<details>
-<summary>Manual repository URL</summary>
-
-```text
-https://vrclearn.github.io/Gesture-Manager-Pro/index.json
-```
-
-</details>
-
-For Git or UnityPackage installation, install the Avatars SDK first. Download the `.unitypackage` from the [latest release](https://github.com/VRCLearn/Gesture-Manager-Pro/releases/latest) or use the Git URL below.
 
 ## Install via Git
 

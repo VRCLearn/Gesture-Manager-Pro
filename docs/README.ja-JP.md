@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/VRCLearn/Gesture-Manager-Pro"><img src="../Packages/com.vrclearn.gesture-manager-pro/Scripts/Editor/GestureManagerProIcon.png" width="84" alt="Gesture Manager Pro"></a>
+  <a href="https://github.com/VRCLearn/Gesture-Manager-Pro"><img src="assets/icon.png" width="84" alt="Gesture Manager Pro"></a>
 </p>
 
 <p align="center">
@@ -19,30 +19,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/VRCLearn/Gesture-Manager-Pro/releases/latest"><img src="https://img.shields.io/github/v/release/VRCLearn/Gesture-Manager-Pro?label=version&amp;color=0062a0" alt="Version"></a> &nbsp; · &nbsp; Unity 2022.3 &nbsp; · &nbsp; Avatars SDK 3.10.x（3.10.4 以降） &nbsp; · &nbsp; エディター専用
+  <a href="https://github.com/VRCLearn/Gesture-Manager-Pro/releases/latest"><img src="https://img.shields.io/github/v/release/VRCLearn/Gesture-Manager-Pro?label=version&amp;color=0062a0" alt="Version"></a> &nbsp; · &nbsp; Unity 2022.3 &nbsp; · &nbsp; <a href="guide.ja-JP.md#installation">インストール</a> &nbsp; · &nbsp; <a href="guide.ja-JP.md">はじめに</a>
 </p>
 
 <p align="center">
-  <a href="#インストール">インストール</a> &nbsp; · &nbsp; <a href="guide.ja-JP.md">はじめに</a> &nbsp; · &nbsp; <a href="../VR-SIMULATION.md">VR 設定</a> &nbsp; · &nbsp; <a href="../CHANGELOG.md">変更履歴</a>
+  Avatars SDK 3.10.x（3.10.4 以降） &nbsp; · &nbsp; エディター専用 &nbsp; · &nbsp; <a href="../VR-SIMULATION.md">VR 設定</a> &nbsp; · &nbsp; <a href="../CHANGELOG.md">変更履歴</a>
 </p>
-
-## インストール
 
 > [!IMPORTANT]
 > オリジナルの Gesture Manager から移行する場合は、先にシーンから元のシミュレーターを削除してください。VPM は元のパッケージを削除しますが、コンポーネントや設定は引き継がれません。
-
-VCC または ALCOMD3 に [VPM リポジトリを追加](https://vrclearn.github.io/Gesture-Manager-Pro/)し、プロジェクトに **Gesture Manager Pro** をインストールします。
-
-<details>
-<summary>リポジトリを手動で追加</summary>
-
-```text
-https://vrclearn.github.io/Gesture-Manager-Pro/index.json
-```
-
-</details>
-
-Git または UnityPackage を使う場合は、先に Avatars SDK をインストールしてください。[最新リリース](https://github.com/VRCLearn/Gesture-Manager-Pro/releases/latest)から `.unitypackage` をダウンロードするか、下記の Git URL を使用します。
 
 <a id="install-via-git"></a>
 
