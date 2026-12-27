@@ -40,13 +40,14 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: VRCLearn/VPM-Builder-Action
-          ref: main
+          ref: 86280ba91c8036e5ce24d9c934bb9c305a662568
           path: .builder
           persist-credentials: false
       - name: Verify both archives and package metadata
         run: >-
           python -B .builder/tools/build_package.py --repository "${{ github.repository }}"
           --revision "${{ github.sha }}" --output dist/preview --check-listing
+          --package Packages/com.vrclearn.gesture-manager-pro
           --unity-root "Assets/VRCLearn/GestureManagerPro" --root-guid "2adf77dcbd7b51e09ec05535b7920724"
 
   unity:

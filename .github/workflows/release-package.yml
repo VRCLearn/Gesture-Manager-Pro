@@ -20,8 +20,9 @@ jobs:
         permissions:
             contents: write
             actions: write
-        uses: VRCLearn/VPM-Builder-Action/.github/workflows/release-package.yml@main
+        uses: VRCLearn/VPM-Builder-Action/.github/workflows/release-package.yml@86280ba91c8036e5ce24d9c934bb9c305a662568
         with:
+            package: Packages/com.vrclearn.gesture-manager-pro
             refresh-listing: true
             unity-root: "Assets/VRCLearn/GestureManagerPro"
             root-guid: "2adf77dcbd7b51e09ec05535b7920724"
