@@ -373,10 +373,16 @@ public static class UnityProVrLifecycleChecks
                 module.GetParam("GestureRight").IntValue() == 6,
                 "VR started through the game-simulation tool calibrates and publishes real tracking and gesture parameters");
             var camera = vr.Camera;
-            toggle.Invoke(tool, new object[] { module });
+            var headsetMenu = (VrExpressionMenuView)typeof(VrSimulationSession).GetField("_menu", Any).GetValue(vr);
+            headsetMenu.OpenSystemMenu();
+            var exitAxis = UnityProVrMenuOscChecks.SystemAxis(headsetMenu, new Pose(camera.transform.position, camera.transform.rotation), "Exit VR");
+            source.Actions = new VrInputFrame(exitAxis, selectPressed: true);
+            vr.Tick();
+            source.Actions = new VrInputFrame(exitAxis, selectReleased: true);
+            vr.Tick();
             check(!motion.Running && !vr.Running && !manager.IsPlayerControlled && !camera && source.Disposals == 1 &&
                 !source.Running && keyboard.GetValue(tool) == null && (int)inputMode.GetValue(tool) == 0,
-                "The shared exit releases the VR provider and XR camera, then restores PC as the next entry's default");
+                "Headset exit releases the VR provider and XR camera, then restores PC as the next entry's default");
             CheckRestored(check, module, observer, originalParameters, originalPose, originalRoot, avatar);
 
             failStart = true;

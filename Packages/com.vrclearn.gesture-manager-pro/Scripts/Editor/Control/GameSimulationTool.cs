@@ -42,6 +42,7 @@ namespace VRCLearn.GestureManagerPro.Control.Editor
         {
             _manager = manager;
             _vr = new VrSimulationSession(_session);
+            _vr.HeadsetExited += () => _inputMode = 0;
             _session.Stopped += _lipSync.Stop;
         }
 

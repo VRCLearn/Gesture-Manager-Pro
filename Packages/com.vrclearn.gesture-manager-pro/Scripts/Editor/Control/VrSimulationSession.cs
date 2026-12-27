@@ -61,6 +61,7 @@ namespace VRCLearn.GestureManagerPro.Control.Editor
         public IReadOnlyList<TrackedDevice> Devices => _devices;
         public TrackingCalibration Calibration => _calibration;
         public Camera Camera => _camera;
+        internal event Action HeadsetExited;
 
         public VrSimulationSession(ControlledModeSession motion)
         {
@@ -135,7 +136,7 @@ namespace VRCLearn.GestureManagerPro.Control.Editor
                 _menu.Calibrate += RequestCalibration;
                 _menu.Recenter += Recenter;
                 _menu.Pause += TogglePause;
-                _menu.Exit += Stop;
+                _menu.Exit += ExitFromHeadset;
                 _module.BeforePosePublish += SolvePose;
                 _module.Resetting += OnAvatarReset;
                 Application.onBeforeRender += UpdateCamera;
@@ -442,6 +443,12 @@ namespace VRCLearn.GestureManagerPro.Control.Editor
 
         private void OnMotionStopped() { if (!_stopping) Stop(); }
         private void OnAvatarReset(ModuleVrc3 module) => Stop();
+
+        private void ExitFromHeadset()
+        {
+            Stop();
+            HeadsetExited?.Invoke();
+        }
 
         public void Stop()
         {
