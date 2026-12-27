@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+    <title>Gesture Manager Pro</title>
+    <path fill="#FFFFFF" stroke="#101114" stroke-width="16" stroke-linejoin="round"
+          d="M40 34 H216 Q248 34 248 66 V166 Q248 198 216 198 H204 V242
+             L148 198 H40 Q8 198 8 166 V66 Q8 34 40 34 Z"/>
+    <path fill="#6CB6FF" stroke="#6CB6FF" stroke-width="12" stroke-linejoin="round"
+          d="M102 74 L170 116 L102 158 Z"/>
+</svg>
