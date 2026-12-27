@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="248" height="48" viewBox="0 0 248 48">
+  <title>Download .unitypackage</title>
+  <style>
+    rect { fill: #202b40 }
+    g { stroke: #99e8ef }
+    text { fill: white }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #e8effc }
+      g { stroke: #116583 }
+      text { fill: #192438 }
+    }
+  </style>
+  <rect width="248" height="48" rx="12"/>
+  <g transform="translate(16 13) scale(.9)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></g>
+  <text x="47" y="30" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600">Download .unitypackage</text>
+</svg>

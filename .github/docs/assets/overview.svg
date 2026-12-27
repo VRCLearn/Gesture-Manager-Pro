@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="388" viewBox="0 0 940 388" role="img" aria-labelledby="title">
+  <title id="title">Gesture Manager Pro · Test VRChat avatars in Unity</title>
+  <defs>
+    <linearGradient id="base" x2="1" y2="1">
+      <stop stop-color="#123f4c"/><stop offset=".46" stop-color="#151d32"/><stop offset="1" stop-color="#392c55"/>
+    </linearGradient>
+    <linearGradient id="accent">
+      <stop stop-color="#75e9d1"/><stop offset=".52" stop-color="#81ccff"/><stop offset="1" stop-color="#c9adff"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#3899ee" stop-opacity=".55"/><stop offset="1" stop-color="#3899ee" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1" fill="#eaf6ff" opacity=".14"/>
+    </pattern>
+    <clipPath id="frame"><rect width="940" height="388" rx="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)" font-family="Segoe UI, Arial, sans-serif">
+    <rect width="940" height="388" fill="url(#base)"/>
+    <circle cx="730" cy="125" r="325" fill="url(#light)"/>
+    <rect width="940" height="388" fill="url(#dots)"/>
+    <g fill="none" stroke="#a4d8ff" opacity=".25" stroke-width="2">
+      <path d="M354 0v36q0 18 18 18h260M386 0v16q0 18 18 18h138"/>
+      <path d="M940 315H501q-18 0-18 18v55M940 336H526q-18 0-18 18v34"/>
+      <circle cx="548" cy="34" r="5"/><circle cx="705" cy="194" r="183" stroke-dasharray="2 8"/>
+    </g>
+    <g font-weight="700" font-size="68" letter-spacing="-3">
+      <text x="43" y="151" fill="#fff">Gesture</text>
+      <text x="43" y="222" fill="url(#accent)">Manager Pro</text>
+    </g>
+    <text x="47" y="276" fill="#e0ebfc" font-size="24">Test VRChat avatars in Unity.</text>
+    <g transform="translate(705 194)">
+      <circle r="165" fill="#10192c" stroke="#79dbea" stroke-width="2"/>
+      <circle r="155" fill="#20354c"/>
+      <path d="M0 0 91.11-125.4A155 155 0 0 1 147.41 47.9Z" fill="#156c87"/>
+      <path d="M91.11-125.4A155 155 0 0 1 147.41 47.9" stroke="#82f6e0" stroke-width="5" fill="none"/>
+      <path d="M-91.11-125.4 0 0 91.11-125.4M147.41 47.9 0 0V155M0 0-147.41 47.9" fill="none" stroke="#10192c" stroke-width="4"/>
+      <circle r="47" fill="#112336" stroke="#548499" stroke-width="2"/>
+      <circle cx="33" cy="-11" r="7" fill="#7af6de"/>
+      <g stroke="#ebf8ff" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5">
+        <path d="M-15-125H15M-15-115H15M-15-105H15"/>
+        <g fill="#20354c"><circle cx="-6" cy="-125" r="3"/><circle cx="8" cy="-115" r="3"/><circle cx="-2" cy="-105" r="3"/></g>
+        <circle cx="94" cy="-43" r="16"/>
+        <path d="M87-40q7 9 14 0M89-48v2M99-48v2"/>
+        <path d="M39 70q15-20 30 0-15 20-30 0Z"/><circle cx="54" cy="70" r="5"/>
+        <rect x="-62" y="56" width="23" height="23" rx="4"/><path d="M-46 85h-18q-5 0-5-5V63"/>
+        <path d="M-98-47a10 10 0 0 1 12-12l-6 7 6 6 7-6a10 10 0 0 1-12 12l-12 12-7-7Z"/>
+      </g>
+      <g fill="#fff" text-anchor="middle" font-size="15" font-weight="600">
+        <text y="-80">Options</text><text x="94" y="-7">Expressions</text>
+        <text x="54" y="106">Looks</text><text x="-54" y="106">Clones</text><text x="-94" y="-7">Tools</text>
+      </g>
+    </g>
+  </g>
+</svg>
