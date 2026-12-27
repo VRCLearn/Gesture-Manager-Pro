@@ -1,7 +1,7 @@
 #if VRC_SDK_VRCSDK3
 using System;
 using System.Collections.Generic;
-using UnityEditor;
+using System.Diagnostics;
 using UnityEngine;
 using VRCLearn.GestureManagerPro.Editor.Modules.Vrc3.OpenSoundControl;
 
@@ -13,7 +13,7 @@ namespace VRCLearn.GestureManagerPro.Control.Editor
         private const string Prefix = "/tracking/trackers/";
         private const int QueueLimit = 256;
         private readonly Func<double> _clock;
-        private readonly Queue<byte[]> _queue = new Queue<byte[]>();
+        private readonly Queue<(byte[] bytes, double received)> _queue = new Queue<(byte[], double)>();
         private readonly Dictionary<string, TrackerState> _trackers = new Dictionary<string, TrackerState>();
         private readonly TrackerState _head = new TrackerState();
         private readonly double _timeout;
@@ -37,7 +37,8 @@ namespace VRCLearn.GestureManagerPro.Control.Editor
                 throw new ArgumentOutOfRangeException(nameof(timeoutSeconds));
             Port = port;
             _timeout = timeoutSeconds;
-            _clock = clock ?? (() => EditorApplication.timeSinceStartup);
+            // The UDP receive callback runs outside Unity's main thread.
+            _clock = clock ?? (() => (double)Stopwatch.GetTimestamp() / Stopwatch.Frequency);
         }
 
         public bool Start(out string error)
@@ -67,20 +68,20 @@ namespace VRCLearn.GestureManagerPro.Control.Editor
             lock (_queue)
             {
                 while (_queue.Count >= QueueLimit) _queue.Dequeue();
-                _queue.Enqueue(bytes);
+                _queue.Enqueue((bytes, _clock()));
             }
         }
 
         public void Poll()
         {
-            var now = _clock();
-            byte[][] packets;
+            (byte[] bytes, double received)[] packets;
             lock (_queue)
             {
                 packets = _queue.ToArray();
                 _queue.Clear();
             }
-            foreach (var bytes in packets) ProcessPacket(bytes, now);
+            var now = _clock();
+            foreach (var packet in packets) ProcessPacket(packet.bytes, packet.received);
             UpdateAlignment(now, Mathf.Clamp((float)(now - _lastPoll), 0f, 0.25f));
             _lastPoll = now;
 
@@ -153,7 +154,7 @@ namespace VRCLearn.GestureManagerPro.Control.Editor
             if (!_headReference.HasValue) return;
             var reference = _headReference.Value;
             // Single yaw samples align immediately; a stream is gradually aligned for up to ten seconds.
-            if ((_streamingHeadRotation && now - _head.RotationTime <= 10d) || _newHeadRotation)
+            if ((_streamingHeadRotation || _newHeadRotation) && now - _head.RotationTime <= 10d)
             {
                 var yaw = Quaternion.Euler(0f, reference.rotation.eulerAngles.y - _head.Rotation.eulerAngles.y, 0f);
                 _alignment.rotation = _streamingHeadRotation

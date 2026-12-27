@@ -31,6 +31,11 @@ public static class UnityProVrMenuOscChecks
         var now = 100d;
         using (var source = new OscTrackingInputSource(clock: () => now))
         {
+            var enqueue = typeof(OscTrackingInputSource).GetMethod("Enqueue", BindingFlags.Instance | BindingFlags.NonPublic);
+            enqueue.Invoke(source, new object[] { Bundle(Vector("1", "position", 1f, 2f, 3f), Vector("1", "rotation", 0f, 0f, 0f)) });
+            now += 2d;
+            source.Poll();
+            check(!source.Tracking.Devices.Single().Valid, "A delayed poll cannot renew expired UDP samples");
             for (var id = 1; id <= 8; id++)
                 source.ProcessPacket(Bundle(Vector(id.ToString(), "position", id, 1f, 2f),
                     Vector(id.ToString(), "rotation", 10f, 20f, 30f)), now);
