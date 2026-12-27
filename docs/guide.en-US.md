@@ -133,6 +133,6 @@ Outside Play Mode, select the emulator and open the **gear icon**. **Language** 
 
 Restore the Avatars SDK with VCC before opening this repository in Unity 2022.3.22f1. The [embedded package](../Packages/com.vrclearn.gesture-manager-pro) separates simulation, localization, audio analysis and motion input into distinct assemblies.
 
-The 1.5.2 candidate passed the graphics-enabled Editor and Play Mode suites on Unity 2022.3.22f1 with Avatars SDK 3.10.5. These checks use injected VR input. Physical headset behavior, microphone recognition accuracy, real avatar configurations and client parity still require manual validation.
+Run the graphics-enabled Editor and Play Mode suites on Unity 2022.3.22f1 with Avatars SDK 3.10.5. These checks use injected VR input. Physical headset behavior, microphone recognition accuracy, real avatar configurations and client parity still require manual validation.
 
 See the [validation guide](../.github/docs/VALIDATION-TOOLS.md) for local tests and Windows runner configuration. The [publishing guide](../.github/docs/PUBLISHING.md) covers the VPM ZIP, UnityPackage and release workflow.

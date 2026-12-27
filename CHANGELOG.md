@@ -10,7 +10,7 @@ This file covers Pro releases, starting at 0.1.0. Pro embeds Gesture Manager
 
 ## [Unreleased]
 
-## [1.5.2] - 2026-12-27
+## [1.6.0] - 2026-12-27
 
 ### Changed
 
@@ -501,8 +501,8 @@ Initial development release; visual and hardware acceptance remained incomplete.
 - SDK2 simulation and unused serialized controller objects with obsolete SDK
   references, retaining the reachable animation graphs for the SDK3 target.
 
-[Unreleased]: https://github.com/VRCLearn/Gesture-Manager-Pro/compare/1.5.2...HEAD
-[1.5.2]: https://github.com/VRCLearn/Gesture-Manager-Pro/compare/1.5.1...1.5.2
+[Unreleased]: https://github.com/VRCLearn/Gesture-Manager-Pro/compare/1.6.0...HEAD
+[1.6.0]: https://github.com/VRCLearn/Gesture-Manager-Pro/compare/1.5.1...1.6.0
 [1.5.1]: https://github.com/VRCLearn/Gesture-Manager-Pro/compare/1.5.0...1.5.1
 [1.5.0]: https://github.com/VRCLearn/Gesture-Manager-Pro/compare/1.4.0...1.5.0
 [1.4.0]: https://github.com/VRCLearn/Gesture-Manager-Pro/compare/1.3.0...1.4.0
