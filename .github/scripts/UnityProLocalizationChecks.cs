@@ -49,6 +49,8 @@ public static class UnityProLocalizationChecks
             foreach (var language in languages.Concat(languages.Reverse()))
             {
                 EditorLocalization.Language = language;
+                foreach (var caption in new[] { "AFK", "Expressions", "IK Pose", "T Pose" })
+                    check(EditorLocalization.Tr(caption) == caption, $"Preserve {caption} in {language}");
                 check(tools.text == EditorLocalization.Tr("Tools"), "Cached captions switch without recreation: " + language);
                 check(exit.text == EditorLocalization.Format("Exit {0}-Mode", EditorLocalization.Tr("Test")),
                     "Mode templates reorder and translate their semantic argument: " + language);
