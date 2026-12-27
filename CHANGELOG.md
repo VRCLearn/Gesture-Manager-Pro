@@ -10,6 +10,20 @@ This file covers Pro releases, starting at 0.1.0. Pro embeds Gesture Manager
 
 ## [Unreleased]
 
+## [1.5.2] - 2026-12-27
+
+### Changed
+
+- Give the Gesture Manager Pro component and prefab a speech bubble icon with a blue play button.
+- Show the full package version in the Inspector and About panel.
+
+### Fixed
+
+- Keep `AFK`, `Expressions`, `IK Pose` and `T Pose` in English across all interface languages in the radial menu, VR menu and initial pose settings.
+- Apply jaw rotations relative to the parent bone and refresh microphone viseme mappings when the face mesh changes.
+- Reserve head tracking for the headset and use OSC packet arrival times to expire stale tracker poses.
+- Cancel held expression controls when a parameter closes their submenu. Restore PC input selection after exiting VR from the headset.
+
 ## [1.5.1] - 2026-12-15
 
 ### Changed
@@ -487,7 +501,8 @@ Initial development release; visual and hardware acceptance remained incomplete.
 - SDK2 simulation and unused serialized controller objects with obsolete SDK
   references, retaining the reachable animation graphs for the SDK3 target.
 
-[Unreleased]: https://github.com/VRCLearn/Gesture-Manager-Pro/compare/1.5.1...HEAD
+[Unreleased]: https://github.com/VRCLearn/Gesture-Manager-Pro/compare/1.5.2...HEAD
+[1.5.2]: https://github.com/VRCLearn/Gesture-Manager-Pro/compare/1.5.1...1.5.2
 [1.5.1]: https://github.com/VRCLearn/Gesture-Manager-Pro/compare/1.5.0...1.5.1
 [1.5.0]: https://github.com/VRCLearn/Gesture-Manager-Pro/compare/1.4.0...1.5.0
 [1.4.0]: https://github.com/VRCLearn/Gesture-Manager-Pro/compare/1.3.0...1.4.0

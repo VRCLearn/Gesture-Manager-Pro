@@ -14,6 +14,8 @@ class PackageTests(unittest.TestCase):
     def test_package_identity(self):
         manifest = json.loads((PACKAGE / "package.json").read_bytes())
         self.assertEqual(manifest["name"], "com.vrclearn.gesture-manager-pro")
+        runtime = (PACKAGE / "Scripts/Runtime/GestureManager.cs").read_text(encoding="utf-8-sig")
+        self.assertIn(f'public const string Version = "{manifest["displayName"]} {manifest["version"]}";', runtime)
         self.assertEqual(manifest["license"], "SEE LICENSE IN LICENSING.md")
         self.assertNotIn("zipSHA256", manifest)
         self.assertTrue(manifest["author"]["email"])
