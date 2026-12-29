@@ -29,7 +29,6 @@
         "url": "https://github.com/VRCLearn/Gesture-Manager-Pro",
         "text": "Source and documentation"
     },
-    "stableOnly": true,
     "githubRepos": [
         {
             "repo": "VRCLearn/Gesture-Manager-Pro",
