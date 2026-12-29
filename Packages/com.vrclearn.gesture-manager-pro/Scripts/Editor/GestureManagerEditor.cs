@@ -48,7 +48,13 @@ namespace VRCLearn.GestureManagerPro.Editor
         private static void AddNewEmulator(UnityEngine.Object gObject)
         {
             var prefab = PrefabUtility.InstantiatePrefab(gObject) as GameObject;
+            if (prefab) RegisterCreation(prefab);
             CreateAndPing(!prefab ? null : prefab.GetComponent<GestureManager>());
+        }
+
+        private static void RegisterCreation(GameObject instance)
+        {
+            if (!EditorApplication.isPlaying) Undo.RegisterCreatedObjectUndo(instance, "Create Gesture Manager Pro");
         }
 
         private static void TogglePlaymode(bool isPlaying)
@@ -59,7 +65,11 @@ namespace VRCLearn.GestureManagerPro.Editor
 
         public static void CreateAndPing(GestureManager manager = null)
         {
-            if (!manager) manager = new GameObject("GestureManagerPro").AddComponent<GestureManager>();
+            if (!manager)
+            {
+                manager = new GameObject("GestureManagerPro").AddComponent<GestureManager>();
+                RegisterCreation(manager.gameObject);
+            }
             Selection.activeObject = manager;
             EditorGUIUtility.PingObject(manager);
         }

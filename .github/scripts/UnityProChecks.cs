@@ -15,6 +15,7 @@ using VRCLearn.GestureManagerPro.Extensions.Editor;
 using VRCLearn.GestureManagerPro.Localization;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 using VRC.SDK3.Avatars.Components;
 using VRC.SDK3.Avatars.ScriptableObjects;
@@ -100,6 +101,7 @@ public static class UnityProChecks
             CheckBuiltInControllers();
             var packagePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Packages/com.vrclearn.gesture-manager-pro/GestureManagerPro.prefab");
             Check(packagePrefab && packagePrefab.GetComponent<GestureManager>(), "Package prefab points to the Pro simulator component");
+            CheckManagerCreation(packagePrefab);
             var icon = AssetDatabase.LoadAssetAtPath<Texture2D>("Packages/com.vrclearn.gesture-manager-pro/Scripts/Editor/GestureManagerProIcon.png");
             var script = MonoScript.FromMonoBehaviour(packagePrefab.GetComponent<GestureManager>());
             var importer = (MonoImporter)AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(script));
@@ -277,6 +279,35 @@ public static class UnityProChecks
         var entries = method.GetCustomAttributes(typeof(MenuItem), false).Cast<MenuItem>().ToArray();
         Check(entries.Length == 1 && entries[0].menuItem == path,
             owner.Name + " exposes one direct Tools action: " + path);
+    }
+
+    private static void CheckManagerCreation(GameObject packagePrefab)
+    {
+        var scene = SceneManager.GetActiveScene();
+        var roots = scene.GetRootGameObjects();
+        var previousSelection = Selection.objects;
+        Check(!scene.isDirty, "Manager creation starts in a clean scene");
+        Undo.IncrementCurrentGroup();
+        var group = Undo.GetCurrentGroup();
+        try
+        {
+            Check(EditorApplication.ExecuteMenuItem("Tools/Gesture Manager Pro"), "The Tools menu creates a manager");
+            var instance = scene.GetRootGameObjects().Except(roots).Single();
+            Check(instance.GetComponent<GestureManager>() && Selection.activeGameObject == instance, "The new manager is selected");
+            Check(scene.isDirty, "Creating a manager marks its scene as modified");
+
+            Undo.PerformUndo();
+            Check(scene.GetRootGameObjects().SequenceEqual(roots), "One undo removes only the manager");
+            Undo.PerformRedo();
+            var restored = scene.GetRootGameObjects().Except(roots).Single();
+            Check(PrefabUtility.GetCorrespondingObjectFromSource(restored) == packagePrefab,
+                "One redo restores the linked manager prefab");
+        }
+        finally
+        {
+            Undo.RevertAllDownToGroup(group);
+            Selection.objects = previousSelection;
+        }
     }
 
     private static string ToolCaption(GmgDynamicFunction tool) =>
