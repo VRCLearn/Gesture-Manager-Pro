@@ -3,7 +3,7 @@ name: Build and publish a VPM package
 on:
     workflow_dispatch:
     push:
-        tags: ['[0-9]+.[0-9]+.[0-9]+']
+        tags: ['[0-9]+.[0-9]+.[0-9]+', '[0-9]+.[0-9]+.[0-9]+-*']
 
 permissions: {}
 
@@ -20,7 +20,7 @@ jobs:
         permissions:
             contents: write
             actions: write
-        uses: VRCLearn/VPM-Builder-Action/.github/workflows/release-package.yml@86280ba91c8036e5ce24d9c934bb9c305a662568
+        uses: VRCLearn/VPM-Builder-Action/.github/workflows/release-package.yml@9953d4dc918979633185cf912b0ed0c44a46848d
         with:
             package: Packages/com.vrclearn.gesture-manager-pro
             refresh-listing: true
